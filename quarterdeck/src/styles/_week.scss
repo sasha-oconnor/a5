@@ -1,0 +1,285 @@
+@use 'tokens' as *;
+
+// ---------------------------------------------------------------------------
+// The plan's week (qd-week-grid). By default a day-by-day list, each meeting a slip of its
+// course's carbon-copy color. When its ticket (container "week") is wide enough and the
+// student picks Grid, the same lists become columns on a time grid.
+// ---------------------------------------------------------------------------
+.wk {
+  --wk-hour: 5rem;
+  --wk-min: calc(var(--wk-hour) / 60);
+  display: grid;
+  gap: var(--qd-space-5);
+}
+
+.wk__day {
+  display: grid;
+  gap: var(--qd-space-2);
+  align-content: start;
+}
+
+.wk__name {
+  padding-bottom: var(--qd-space-1);
+  border-bottom: var(--qd-rule) solid var(--qd-ink);
+  font-size: var(--qd-text-md);
+}
+
+.wk__short,
+.wk__hours,
+.wk .wk__mark {
+  display: none;
+}
+
+.wk__list {
+  display: grid;
+  gap: var(--qd-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wk__item {
+  position: relative;
+  display: grid;
+  gap: 0.15rem var(--qd-space-4);
+  padding: var(--qd-space-2) var(--qd-space-3);
+  border: var(--qd-rule) solid var(--qd-ink);
+  border-radius: var(--qd-radius-sm);
+  background-color: var(--qd-copy, var(--qd-paper));
+  print-color-adjust: exact;
+}
+
+.wk__item--clash {
+  border-color: var(--qd-bad);
+}
+
+.wk__time {
+  font-family: var(--qd-font-mono);
+  font-size: var(--qd-text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.wk__what {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.5em;
+}
+
+.wk__course {
+  font-family: var(--qd-font-display);
+  font-weight: 750;
+}
+
+.wk__room {
+  font-family: var(--qd-font-mono);
+  font-size: var(--qd-text-xs);
+}
+
+.wk__clash {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35em;
+  color: var(--qd-bad);
+  font-size: var(--qd-text-xs);
+  font-weight: 700;
+
+  svg {
+    width: 1.15em;
+    height: 1.15em;
+    flex: none;
+    margin-top: 0.1em;
+  }
+}
+
+.wk__free {
+  color: var(--qd-ink-soft);
+  font-size: var(--qd-text-sm);
+}
+
+// Sections with no set day or time, listed under the week.
+.wk-tba {
+  display: grid;
+  gap: var(--qd-space-2);
+  margin-top: var(--qd-space-5);
+  padding-top: var(--qd-space-4);
+  border-top: var(--qd-rule) dashed var(--qd-ink);
+
+  h3 {
+    font-size: var(--qd-text-md);
+  }
+
+  ul {
+    display: grid;
+    gap: var(--qd-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--qd-space-3);
+  }
+}
+
+.wk-tba__name {
+  font-weight: 700;
+}
+
+// The Grid/List choice only exists where a grid fits.
+.wk-view {
+  display: none;
+}
+
+@container week (min-width: 30rem) {
+  .wk__item {
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+  }
+
+  .wk__clash {
+    grid-column: 2;
+  }
+}
+
+@container week (min-width: 40rem) {
+  .wk-view {
+    display: block;
+  }
+
+  .wk--grid {
+    grid-template-columns: 3.5rem var(--wk-cols);
+    grid-template-rows: auto auto;
+    gap: 0;
+
+    .wk__hours {
+      display: block;
+      position: relative;
+      grid-row: 2;
+      grid-column: 1;
+
+      span {
+        position: absolute;
+        top: calc((var(--h) - var(--wk-start)) * var(--wk-min) + 0.2rem);
+        right: var(--qd-space-2);
+        color: var(--qd-ink-soft);
+        font-family: var(--qd-font-mono);
+        font-size: var(--qd-text-xs);
+        line-height: 1;
+        white-space: nowrap;
+      }
+    }
+
+    .wk__day {
+      display: grid;
+      grid-row: 1 / span 2;
+      grid-template-rows: subgrid;
+      gap: 0;
+      min-width: 0;
+    }
+
+    .wk__name {
+      padding-bottom: var(--qd-space-2);
+      font-size: var(--qd-text-sm);
+      text-align: center;
+    }
+
+    .wk__short {
+      display: inline;
+    }
+
+    .wk__long {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .wk__list,
+    .wk__free {
+      position: relative;
+      display: block;
+      height: calc((var(--wk-end) - var(--wk-start)) * var(--wk-min));
+      margin: 0;
+      border-left: 1px solid var(--qd-ground-deep);
+      border-bottom: 1px solid var(--qd-ground-deep);
+      background-image: repeating-linear-gradient(to bottom, var(--qd-ground-deep) 0 1px, transparent 1px var(--wk-hour));
+    }
+
+    .wk__free {
+      padding-top: var(--qd-space-2);
+      font-size: var(--qd-text-xs);
+      text-align: center;
+    }
+
+    .wk__item {
+      container: wk-item / inline-size;
+      position: absolute;
+      top: calc((var(--s) - var(--wk-start)) * var(--wk-min) + 1px);
+      left: calc(var(--lane) / var(--lanes) * 100% + 3px);
+      display: flex;
+      flex-direction: column;
+      width: calc(100% / var(--lanes) - 6px);
+      height: calc((var(--e) - var(--s)) * var(--wk-min) - 2px);
+      padding: 0.2rem 0.4rem;
+      overflow: hidden;
+      font-size: var(--qd-text-xs);
+      line-height: 1.2;
+    }
+
+    .wk__what {
+      display: contents;
+    }
+
+    .wk__course {
+      order: -2;
+    }
+
+
+    .wk__part {
+      order: -1;
+    }
+
+    .wk__time {
+      font-size: var(--qd-text-xs);
+      font-weight: 500;
+    }
+
+    // The clash mark leads the course code; the sentence stays for screen readers only.
+    .wk__mark {
+      display: inline-flex;
+      margin-right: 0.3em;
+      color: var(--qd-bad);
+      vertical-align: -0.2em;
+    }
+
+    .wk__clash {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+}
+
+// A block squeezed by side-by-side clashes keeps only the course number; its color, the
+// hatch, and the List view carry the rest.
+@container wk-item (max-width: 4.5rem) {
+  .wk__dept,
+  .wk__part,
+  .wk__time,
+  .wk__room {
+    display: none;
+  }
+
+  .wk__course {
+    font-size: var(--qd-text-sm);
+  }
+
+}

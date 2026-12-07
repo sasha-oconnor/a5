@@ -1,18 +1,22 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
 import { Announcer } from '../a11y/announcer';
+import { AnteaterApi } from '../api/anteater-api';
 import {
   type Plan,
   type PlannedSection,
+  type RefreshResult,
   addSection,
   asSchedulable,
+  mergeRefresh,
   newPlan,
   nextPlanName,
   offeringAsSchedulable,
   removeSection,
 } from '../../domain/plan';
 import { type Conflict, conflictsBetween, findConflicts, formatDays, formatTimeRange, formatUnitRange, unitRange } from '../../domain/schedule';
-import type { Offering, Section } from '../../domain/types';
-import { sectionName } from '../../domain/websoc';
+import { type Offering, type Section, type Term, compareTerms, termLabel } from '../../domain/types';
+import { flattenWebsoc, sectionName } from '../../domain/websoc';
 import { PlanRepository } from './plan-repository';
 import { TermState } from './term-state';
 
@@ -26,6 +30,16 @@ export type Fit =
 function newId(): string {
   if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) return crypto.randomUUID();
   return `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`;
+}
+
+/** A plan at a glance: units as a range, distinct courses, and how many clashes it has. */
+export function planStats(plan: Plan): { units: string; courses: number; conflicts: number } {
+  const live = plan.sections.filter((s) => !s.cancelled);
+  return {
+    units: formatUnitRange(unitRange(live.map((s) => s.units))),
+    courses: new Set(live.map((s) => s.courseId)).size,
+    conflicts: findConflicts(live.map(asSchedulable)).length,
+  };
 }
 
 /** Describes one clash for people, e.g. "COMPSCI 161 Lecture A on Tue, Thu 2:00–3:20 pm". */
@@ -44,6 +58,7 @@ export class PlanStore {
   private readonly repo = inject(PlanRepository);
   private readonly term = inject(TermState);
   private readonly announcer = inject(Announcer);
+  private readonly api = inject(AnteaterApi);
 
   readonly plans = signal<Plan[]>([]);
   private readonly activeIds = signal<Record<string, string>>({});
@@ -67,6 +82,18 @@ export class PlanStore {
   readonly unitsLabel = computed(() => formatUnitRange(this.units()));
   readonly courseCount = computed(() => new Set(this.liveSections().map((s) => s.courseId)).size);
   private readonly codes = computed(() => new Set(this.sections().map((s) => s.code)));
+
+  /** Other terms that have plans, newest first, so a student can jump back to them. */
+  readonly otherTerms = computed(() => {
+    const seen = new Map<string, { term: Term; label: string; plans: number }>();
+    for (const p of this.plans()) {
+      if (p.termKey === this.term.key()) continue;
+      const entry = seen.get(p.termKey) ?? { term: p.term, label: termLabel(p.term), plans: 0 };
+      entry.plans++;
+      seen.set(p.termKey, entry);
+    }
+    return [...seen.values()].sort((a, b) => compareTerms(b.term, a.term));
+  });
 
   async load(): Promise<void> {
     await this.term.load();
@@ -166,6 +193,43 @@ export class PlanStore {
     const ids = { ...this.activeIds(), [this.term.key()]: id };
     this.activeIds.set(ids);
     await this.repo.setSetting('activePlans', ids);
+  }
+
+  /** Adds a plan read from a file. Opens its term; renames it if the name is taken there. */
+  async importPlan(plan: Plan): Promise<Plan> {
+    const sameTerm = this.plans().filter((p) => p.termKey === plan.termKey);
+    const taken = new Set(sameTerm.map((p) => p.name.toLowerCase()));
+    let name = plan.name;
+    if (taken.has(name.toLowerCase())) name = `${plan.name.slice(0, 29)} (imported)`;
+    if (taken.has(name.toLowerCase())) name = nextPlanName(sameTerm);
+    const saved: Plan = { ...plan, name };
+    this.term.select(plan.term);
+    await this.save(saved);
+    await this.setActive(saved.id);
+    return saved;
+  }
+
+  /**
+   * Asks WebSoc for fresh data on every section in the open plan (one call, skipping the cache)
+   * and saves the new snapshot. Throws an ApiError when the API can't be reached.
+   */
+  async refreshSeats(): Promise<RefreshResult | null> {
+    const plan = this.active();
+    if (!plan?.sections.length) return null;
+    const codes = plan.sections.map((s) => s.code);
+    const resp = await firstValueFrom(this.api.refreshSections(plan.term.year, plan.term.quarter, codes));
+    const result = mergeRefresh(plan, flattenWebsoc(resp, plan.term.year), Date.now());
+    // The plan may have changed while the request was out: fold fresh data into the latest copy.
+    const latest = this.plans().find((p) => p.id === plan.id);
+    if (!latest) return null;
+    const fresh = new Map(result.plan.sections.map((s) => [s.code, s]));
+    await this.save({
+      ...latest,
+      sections: latest.sections.map((s) => fresh.get(s.code) ?? s),
+      seatsCheckedAt: result.plan.seatsCheckedAt,
+      updatedAt: result.plan.updatedAt,
+    });
+    return result;
   }
 
   /** Saves a plan that changed elsewhere (seat refresh, import). */

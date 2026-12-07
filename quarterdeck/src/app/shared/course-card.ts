@@ -32,13 +32,13 @@ import { Timetable } from './timetable';
         <span>{{ units() }}</span>
         <span aria-hidden="true">·</span>
         <span>{{ offering().sections.length }} {{ offering().sections.length === 1 ? 'section' : 'sections' }}</span>
-        @if (planned(); as p) {
+        @if (context() === 'browse' && planned(); as p) {
           <span class="qd-stamp qd-stamp--plain"><qd-icon name="ticket" />In {{ p }}</span>
         }
       </p>
     </header>
     <div class="qd-perf" aria-hidden="true"></div>
-    <qd-timetable [offering]="offering()" [sections]="shown()" />
+    <qd-timetable [offering]="offering()" [sections]="shown()" [context]="context()" />
     @if (hidden() > 0) {
       <p class="qd-course__note">
         {{ hidden() }} more {{ hidden() === 1 ? 'section is' : 'sections are' }} hidden by your refiners.
@@ -57,6 +57,8 @@ export class CourseCard {
   readonly offering = input.required<Offering>();
   /** Sections to show; defaults to all of them. */
   readonly sections = input<readonly Section[] | null>(null);
+  /** 'plan' on My quarter, where every course shown is already planned. */
+  readonly context = input<'browse' | 'plan'>('browse');
 
   protected readonly shown = computed(() => this.sections() ?? this.offering().sections);
   protected readonly hidden = computed(() => this.offering().sections.length - this.shown().length);

@@ -1,12 +1,13 @@
 import { provideHttpClient } from '@angular/common/http';
-import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import websocFixture from '../../../testing/fixtures/websoc-2027-winter-compsci161.json';
 import type { ApiWebsoc } from '../api/anteater.types';
 import { Announcer } from '../a11y/announcer';
 import type { Offering } from '../../domain/types';
+import { exportPlanJson, parsePlanImport } from '../../domain/plan';
 import { flattenWebsoc } from '../../domain/websoc';
-import { PlanStore } from './plan-store';
+import { PlanStore, planStats } from './plan-store';
 import { TermState } from './term-state';
 
 const [cs161] = flattenWebsoc(websocFixture.data as unknown as ApiWebsoc, '2027');
@@ -100,5 +101,51 @@ describe('PlanStore', () => {
     await store.delete(store.active()!);
     expect(store.termPlans().map((p) => p.name)).toEqual(['Plan A']);
     expect(spoken.at(-1)).toBe('Deleted Backup. Plan A is now open.');
+  });
+
+  it('sums up a plan: units, courses, and clashes', async () => {
+    await store.add(cs161, lecB);
+    await store.add(clash, clash.sections[0]);
+    expect(planStats(store.active()!)).toEqual({ units: '8 units', courses: 2, conflicts: 1 });
+  });
+
+  it('imports a plan file into its own term, renaming it if the name is taken', async () => {
+    const term = TestBed.inject(TermState);
+    await store.add(cs161, lecB);
+    const file = exportPlanJson(store.active()!);
+
+    const again = parsePlanImport(file, 'imported-1', 10);
+    if (!again.ok) throw new Error(again.error);
+    const saved = await store.importPlan(again.plan);
+    expect(saved.name).toBe('Plan A (imported)');
+    expect(store.active()?.id).toBe('imported-1');
+
+    const spring = parsePlanImport(file.replace('"quarter": "Winter"', '"quarter": "Spring"'), 'imported-2', 11);
+    if (!spring.ok) throw new Error(spring.error);
+    await store.importPlan(spring.plan);
+    expect(term.key()).toBe('2027-Spring');
+    expect(store.active()?.name).toBe('Plan A');
+    expect(store.otherTerms().map((t) => [t.label, t.plans])).toEqual([['Winter 2027', 2]]);
+  });
+
+  it('refreshes seats with one WebSoc call and keeps edits made meanwhile', async () => {
+    const http = TestBed.inject(HttpTestingController);
+    await store.add(cs161, lecB);
+    const pending = store.refreshSeats();
+    const req = http.expectOne((r) => r.url.endsWith('/websoc') && r.params.get('sectionCodes') === lecB.code);
+    await store.add(clash, clash.sections[0]); // added while the request is out
+
+    const fresh = structuredClone(websocFixture) as typeof websocFixture;
+    const section = fresh.data.schools[0].departments[0].courses[0].sections.find((x) => x.sectionCode === lecB.code)!;
+    section.status = 'Waitl';
+    req.flush(fresh);
+
+    const result = await pending;
+    expect(result?.changes).toEqual(['COMPSCI 161 Lecture B is now Waitlisted (was Open).']);
+    expect(store.sections().map((s) => [s.code, s.status])).toEqual([
+      [lecB.code, 'waitlist'],
+      ['34100', 'open'],
+    ]);
+    expect(store.active()?.seatsCheckedAt).toBeGreaterThan(0);
   });
 });

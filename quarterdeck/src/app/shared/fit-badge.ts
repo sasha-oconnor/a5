@@ -9,17 +9,17 @@ import { Icon, type IconName } from './icon';
   imports: [Icon],
   host: {
     class: 'qd-stamp',
-    '[class.qd-stamp--ok]': "fit().kind === 'fits'",
-    '[class.qd-stamp--bad]': "fit().kind === 'conflicts'",
+    '[class.qd-stamp--ok]': "kind() === 'fits'",
+    '[class.qd-stamp--bad]': "kind() === 'conflicts'",
   },
   template: `<qd-icon [name]="look().icon" />{{ look().label }}`,
 })
 export class FitBadge {
-  readonly fit = input.required<Fit>();
+  readonly kind = input.required<Fit['kind']>();
   readonly planName = input('your plan');
 
   protected readonly look = computed((): { icon: IconName; label: string } => {
-    switch (this.fit().kind) {
+    switch (this.kind()) {
       case 'in-plan':
         return { icon: 'ticket', label: `In ${this.planName()}` };
       case 'conflicts':

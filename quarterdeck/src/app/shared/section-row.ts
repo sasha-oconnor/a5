@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { PlanStore, describeConflict } from '../core/state/plan-store';
 import { formatDate, formatDays, formatTimeRange, spokenTimeRange } from '../domain/schedule';
+import type { PlannedSection } from '../domain/plan';
 import type { Offering, Section } from '../domain/types';
 import { instructorDisplay, sectionName, sectionTypeLabel } from '../domain/websoc';
 import { FitBadge } from './fit-badge';
@@ -69,8 +70,8 @@ export function joinNames(names: readonly string[]): string {
     </div>
 
     <div class="qd-row__plan">
-      @if (fit().kind !== 'no-plan') {
-        <qd-fit-badge [fit]="fit()" [planName]="planName()" />
+      @if (badge(); as kind) {
+        <qd-fit-badge [kind]="kind" [planName]="planName()" />
       }
       @if (!section().cancelled || inPlan()) {
         <button
@@ -90,6 +91,11 @@ export function joinNames(names: readonly string[]): string {
     @if (conflictText(); as text) {
       <p class="qd-row__note"><qd-icon name="alert" /><span>{{ text }}</span></p>
     }
+    @if (missing()) {
+      <p class="qd-row__note">
+        <qd-icon name="alert" /><span>Not in the latest schedule. It may have been cancelled or renumbered, so check WebReg.</span>
+      </p>
+    }
   `,
 })
 export class SectionRow {
@@ -99,6 +105,8 @@ export class SectionRow {
   readonly section = input.required<Section>();
   /** Show the course code above the section name (when rows from many courses mix). */
   readonly showCourse = input(false);
+  /** On the plan page every row is in the plan, so only a clash earns a stamp. */
+  readonly context = input<'browse' | 'plan'>('browse');
 
   private readonly busy = signal(false);
 
@@ -108,14 +116,27 @@ export class SectionRow {
   protected readonly inPlan = computed(() => this.store.has(this.section().code));
   protected readonly planName = computed(() => this.store.active()?.name ?? 'your plan');
   protected readonly fit = computed(() => this.store.fitFor(this.offering(), this.section()));
-  protected readonly conflicting = computed(() => this.fit().kind === 'conflicts');
-
-  protected readonly conflictText = computed(() => {
+  /** What this section clashes with: plan sections it would hit, or (if planned) already hits. */
+  private readonly clashes = computed(() => {
     const fit = this.fit();
-    if (fit.kind !== 'conflicts') return null;
+    if (fit.kind === 'in-plan') return [...new Set(this.store.conflictsFor(this.section().code))];
+    if (fit.kind !== 'conflicts') return [];
     const byCode = new Map(fit.with.map((p) => [p.code, p]));
-    const parts = [...new Set(fit.conflicts.map((c) => describeConflict(c, byCode.get(c.b)!)))];
-    return `Clashes with ${joinNames(parts)}.`;
+    return [...new Set(fit.conflicts.map((c) => describeConflict(c, byCode.get(c.b)!)))];
+  });
+  protected readonly conflicting = computed(() => this.clashes().length > 0);
+  protected readonly conflictText = computed(() =>
+    this.conflicting() ? `Clashes with ${joinNames(this.clashes())}.` : null,
+  );
+  protected readonly missing = computed(() => (this.section() as Partial<PlannedSection>).missing === true);
+
+  /** The stamp in the plan column: Fits, Conflicts, In Plan A, or nothing. */
+  protected readonly badge = computed(() => {
+    const kind = this.fit().kind;
+    if (kind === 'no-plan') return null;
+    if (kind === 'in-plan' && this.conflicting()) return 'conflicts';
+    if (kind === 'in-plan' && this.context() === 'plan') return null;
+    return kind;
   });
 
   protected readonly finalText = computed(() => {

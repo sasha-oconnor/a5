@@ -1,0 +1,155 @@
+<div class="qd-wrap pp">
+  <header class="qd-page-head pp__head">
+    <h1 tabindex="-1">My quarter</h1>
+    <p class="qd-lede pp__summary">{{ summary() }}</p>
+    @if (!store.persistent()) {
+      <p class="qd-ticket qd-ticket--flat pp__warn">
+        <qd-icon name="alert" />
+        <span
+          ><strong>This browser isn't saving plans.</strong> It may be a private window. Download a plan file before you
+          close it, or this plan will be gone.</span
+        >
+      </p>
+    }
+  </header>
+
+  @if (store.termPlans().length) {
+    <qd-plan-switcher />
+  }
+
+  @if (hasSections()) {
+    @if (conflictItems().length; as n) {
+      <section class="qd-ticket pp__conflicts" aria-labelledby="pp-conflicts">
+        <h2 id="pp-conflicts"><qd-icon name="alert" />{{ n }} {{ n === 1 ? 'conflict' : 'conflicts' }} to fix</h2>
+        <ul role="list" class="pp__clashes">
+          @for (c of conflictItems(); track c.id) {
+            <li>
+              <p>{{ c.text }}</p>
+              <p class="pp__alts">
+                Other sections:
+                @for (l of c.links; track l.label; let last = $last) {
+                  <a [routerLink]="l.link">{{ l.label }}</a>{{ last ? '' : ',' }}
+                }
+              </p>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
+    <section class="qd-ticket pp__week" aria-labelledby="pp-week">
+      <div class="pp__bar">
+        <h2 id="pp-week">Week</h2>
+        <fieldset class="qd-fieldset wk-view qd-no-print">
+          <legend class="visually-hidden">Show the week as</legend>
+          <div class="qd-segmented">
+            <label
+              ><input type="radio" name="pp-view" value="grid" [checked]="view() === 'grid'" (change)="view.set('grid')" /><qd-icon
+                name="week"
+              />Grid</label
+            >
+            <label
+              ><input type="radio" name="pp-view" value="list" [checked]="view() === 'list'" (change)="view.set('list')" /><qd-icon
+                name="list"
+              />List</label
+            >
+          </div>
+        </fieldset>
+      </div>
+      <qd-week-grid [week]="week()" [layout]="view()" />
+      @if (week().unscheduled.length) {
+        <div class="wk-tba">
+          <h3>No set time</h3>
+          <ul role="list">
+            @for (s of week().unscheduled; track s.code) {
+              <li>
+                <span class="wk-tba__name">{{ name(s) }}</span>
+                <span class="qd-muted">{{ s.meetings.length ? 'Time to be announced' : 'No meeting time listed' }}</span>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </section>
+  }
+
+  <div class="pp__grid">
+    <div class="pp__main">
+      @if (hasSections()) {
+        <section class="pp__sections" aria-labelledby="pp-sections">
+          <div class="pp__sec-head">
+            <h2 id="pp-sections">Sections</h2>
+            <div class="pp__refresh qd-no-print">
+              <span class="pp__checked">{{ seatsText() }}</span>
+              <button
+                type="button"
+                class="qd-btn qd-btn--sm"
+                [attr.aria-disabled]="refreshing()"
+                (click)="refreshSeats()"
+              >
+                <qd-icon name="refresh" [class.pp__spin]="refreshing()" />{{ refreshing() ? 'Checking seats' : 'Refresh seats' }}
+              </button>
+            </div>
+          </div>
+
+          @if (refreshNote(); as note) {
+            <div class="qd-ticket qd-ticket--flat pp__note" [class.pp__note--error]="note.kind === 'error'">
+              <p class="pp__note-title">
+                <qd-icon [name]="note.kind === 'error' ? 'alert' : note.items.length ? 'info' : 'check'" />{{ note.title }}
+              </p>
+              @if (note.items.length) {
+                <ul role="list">
+                  @for (item of note.items; track $index) {
+                    <li>{{ item }}</li>
+                  }
+                </ul>
+              }
+            </div>
+          }
+
+          <ul role="list" class="pp__courses">
+            @for (c of courses(); track c.courseId) {
+              <li><qd-course-card [offering]="c" [context]="'plan'" /></li>
+            }
+          </ul>
+          <qd-attribution />
+        </section>
+      } @else {
+        <section class="qd-ticket pp__empty" aria-labelledby="pp-empty">
+          <h2 id="pp-empty">Add your first section</h2>
+          <p>
+            Find classes for {{ term.label() }} and press Add on any section. Quarterdeck checks it against your plan for
+            class-time and final-exam conflicts, then saves it in this browser.
+          </p>
+          <a class="qd-btn qd-btn--primary" routerLink="/"><qd-icon name="search" />Find classes</a>
+          @if (!store.termPlans().length && store.otherTerms().length) {
+            <p class="pp__other">
+              You have plans for
+              @for (t of store.otherTerms(); track t.label; let last = $last) {
+                <button type="button" class="qd-link-btn" (click)="term.select(t.term)">{{ t.label }}</button
+                >{{ last ? '.' : ',' }}
+              }
+            </p>
+          }
+        </section>
+      }
+    </div>
+
+    <div class="pp__side">
+      @if (hasSections()) {
+        <section class="qd-ticket" aria-labelledby="pp-finals">
+          <h2 id="pp-finals">Finals</h2>
+          <qd-finals-list [finals]="finals()" />
+        </section>
+      }
+      <section class="qd-ticket" aria-labelledby="pp-dates">
+        <h2 id="pp-dates">Key dates</h2>
+        <qd-key-dates [state]="calendar()" [termKey]="term.key()" (retry)="retryCalendar()" />
+      </section>
+      <section class="qd-ticket qd-no-print" aria-labelledby="pp-export">
+        <h2 id="pp-export">Take it with you</h2>
+        <qd-plan-export [plan]="plan()" [calendar]="calendar().value" />
+      </section>
+    </div>
+  </div>
+</div>

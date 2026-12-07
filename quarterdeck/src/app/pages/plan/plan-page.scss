@@ -1,0 +1,185 @@
+@use 'tokens' as *;
+
+:host {
+  display: block;
+}
+
+.pp {
+  display: grid;
+  gap: var(--qd-space-6);
+}
+
+.pp__head {
+  padding-bottom: 0;
+}
+
+.pp__warn {
+  display: flex;
+  gap: var(--qd-space-3);
+  align-items: flex-start;
+  max-width: 48rem;
+  border-color: var(--qd-warn);
+
+  qd-icon {
+    flex: none;
+    color: var(--qd-warn);
+  }
+}
+
+.pp__grid {
+  display: grid;
+  gap: var(--qd-space-6);
+  align-items: start;
+
+  @include above($bp-lg) {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+  }
+}
+
+.pp__main,
+.pp__side {
+  display: grid;
+  gap: var(--qd-space-6);
+  min-width: 0;
+}
+
+.pp__side .qd-ticket {
+  display: grid;
+  gap: var(--qd-space-3);
+  align-content: start;
+
+  h2 {
+    font-size: var(--qd-text-lg);
+  }
+}
+
+.pp__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qd-space-2) var(--qd-space-4);
+  margin-bottom: var(--qd-space-4);
+}
+
+// Conflicts: red rule, pink copy, each clash as a sentence with somewhere to go.
+.pp__conflicts {
+  --qd-copy: var(--qd-copy-1);
+  display: grid;
+  gap: var(--qd-space-3);
+  border-color: var(--qd-bad);
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--qd-space-2);
+    color: var(--qd-bad);
+    font-size: var(--qd-text-xl);
+  }
+}
+
+// Spans the page, so wide screens set the clashes in columns of a readable width.
+.pp__clashes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+  gap: var(--qd-space-3) var(--qd-space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    max-width: 40rem;
+    padding-top: var(--qd-space-3);
+    border-top: 1px dashed var(--qd-ink-soft);
+  }
+}
+
+.pp__alts {
+  font-size: var(--qd-text-sm);
+  color: var(--qd-ink-soft);
+}
+
+.pp__week {
+  container: week / inline-size;
+}
+
+.pp__sections {
+  display: grid;
+  gap: var(--qd-space-4);
+}
+
+.pp__sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qd-space-2) var(--qd-space-4);
+}
+
+.pp__refresh {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--qd-space-2) var(--qd-space-3);
+}
+
+.pp__checked {
+  font-size: var(--qd-text-sm);
+  color: var(--qd-ink-soft);
+}
+
+.pp__spin {
+  animation: pp-spin 0.9s linear infinite;
+}
+
+@keyframes pp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pp__note {
+  display: grid;
+  gap: var(--qd-space-2);
+  border-color: var(--qd-blue);
+
+  ul {
+    display: grid;
+    gap: var(--qd-space-1);
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+}
+
+.pp__note--error {
+  border-color: var(--qd-bad);
+}
+
+.pp__note-title {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-space-2);
+  font-weight: 700;
+}
+
+.pp__courses {
+  display: grid;
+  gap: var(--qd-space-6);
+  margin: 0;
+  padding: 0 var(--qd-copy-offset) var(--qd-copy-offset) 0;
+  list-style: none;
+}
+
+.pp__empty {
+  display: grid;
+  gap: var(--qd-space-4);
+  justify-items: start;
+
+  p {
+    max-width: 56ch;
+  }
+}
+
+.pp__other {
+  font-size: var(--qd-text-sm);
+}

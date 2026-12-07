@@ -18,7 +18,7 @@ import { SectionRow } from './section-row';
     </div>
     <ul class="qd-tt__rows" role="list" [attr.aria-label]="label()">
       @for (s of sections(); track s.code) {
-        <li qd-section-row [offering]="offering()" [section]="s" [showCourse]="showCourse()"></li>
+        <li qd-section-row [offering]="offering()" [section]="s" [showCourse]="showCourse()" [context]="context()"></li>
       }
     </ul>
   `,
@@ -28,6 +28,7 @@ export class Timetable {
   /** The sections to list: all of the offering's, or the ones left after refiners. */
   readonly sections = input.required<readonly Section[]>();
   readonly showCourse = input(false);
+  readonly context = input<'browse' | 'plan'>('browse');
 
   protected readonly label = computed(() => `${this.offering().dept} ${this.offering().number} sections`);
 }

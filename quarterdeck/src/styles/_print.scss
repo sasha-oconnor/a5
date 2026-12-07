@@ -22,6 +22,20 @@
     break-inside: avoid;
   }
 
+  // Background colors don't print by default, so the blue header turns into ink on paper.
+  qd-site-header .bar {
+    background: none !important;
+  }
+
+  qd-site-header .bar,
+  qd-site-header .bar * {
+    color: var(--qd-ink) !important;
+  }
+
+  qd-site-header .bar__term {
+    display: none !important;
+  }
+
   a {
     color: inherit;
     text-decoration: none;
