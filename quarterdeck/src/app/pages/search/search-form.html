@@ -1,0 +1,149 @@
+<form class="req__form" role="search" aria-labelledby="req-title" novalidate (submit)="submit($event)">
+  <h2 id="req-title" class="req__title">
+    Search <a href="https://icssc.link/about-anteaterapi" rel="noopener">Anteater API</a> for courses
+  </h2>
+
+  <fieldset class="qd-fieldset">
+    <legend class="qd-label">Look up by</legend>
+    <div class="qd-segmented req__modes">
+      @for (m of modes; track m.value) {
+        <label>
+          <input type="radio" name="qd-mode" [value]="m.value" [checked]="mode() === m.value" (change)="setMode(m.value)" />
+          <qd-icon [name]="m.icon" />{{ m.label }}
+        </label>
+      }
+    </div>
+  </fieldset>
+
+  <div class="req__row">
+    @switch (mode()) {
+      @case ('dept') {
+        <div class="qd-field req__main">
+          <label class="qd-label" for="req-dept">Department</label>
+          @if (depts().status !== 'error') {
+            <select
+              id="req-dept"
+              class="qd-select"
+              [attr.aria-invalid]="invalid('req-dept')"
+              [attr.aria-describedby]="describedBy('req-dept')"
+              [attr.aria-busy]="depts().status === 'loading' ? true : null"
+              (change)="dept.set(value($event))"
+            >
+              <option value="" [selected]="!dept()">
+                {{ depts().status === 'loading' ? 'Loading departments…' : 'Choose a department' }}
+              </option>
+              @for (d of depts().list; track d.deptCode) {
+                <option [value]="d.deptCode" [selected]="d.deptCode === dept()">{{ d.deptCode }} · {{ d.deptName }}</option>
+              }
+              @if (dept() && depts().status === 'loading') {
+                <option [value]="dept()" selected>{{ dept() }}</option>
+              }
+            </select>
+          } @else {
+            <input
+              id="req-dept"
+              class="qd-input qd-mono"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="COMPSCI"
+              [value]="dept()"
+              [attr.aria-invalid]="invalid('req-dept')"
+              [attr.aria-describedby]="describedBy('req-dept', 'req-dept-hint')"
+              (input)="dept.set(value($event))"
+            />
+            <p id="req-dept-hint" class="qd-hint">
+              The department list didn't load, so type the code instead.
+              <button type="button" class="qd-link-btn" (click)="retryDepartments()">Load the list again</button>
+            </p>
+          }
+        </div>
+        <div class="qd-field req__num">
+          <label class="qd-label" for="req-num">Course number</label>
+          <input
+            id="req-num"
+            class="qd-input qd-mono"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="161"
+            maxlength="8"
+            [value]="num()"
+            [attr.aria-invalid]="invalid('req-num')"
+            [attr.aria-describedby]="describedBy('req-num', 'req-num-hint')"
+            (input)="num.set(value($event))"
+          />
+          <p id="req-num-hint" class="qd-hint">Optional, like 161 or 45C</p>
+        </div>
+        <div class="qd-field req__level">
+          <label class="qd-label" for="req-level">Level</label>
+          <select id="req-level" class="qd-select" [disabled]="!!num().trim()" (change)="level.set(value($event))">
+            @for (d of divisions; track d.value) {
+              <option [value]="d.value" [selected]="d.value === level()">{{ d.label }}</option>
+            }
+          </select>
+        </div>
+      }
+      @case ('ge') {
+        <div class="qd-field req__main req__main--solo">
+          <label class="qd-label" for="req-ge">GE category</label>
+          <select
+            id="req-ge"
+            class="qd-select"
+            [attr.aria-invalid]="invalid('req-ge')"
+            [attr.aria-describedby]="describedBy('req-ge')"
+            (change)="ge.set(value($event))"
+          >
+            <option value="" [selected]="!ge()">Choose a GE category</option>
+            @for (g of geCategories; track g.value) {
+              <option [value]="g.value" [selected]="g.value === ge()">{{ g.label }}</option>
+            }
+          </select>
+        </div>
+      }
+      @case ('instructor') {
+        <div class="qd-field req__main req__main--solo">
+          <label class="qd-label" for="req-instructor">Instructor's last name</label>
+          <input
+            id="req-instructor"
+            class="qd-input"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Pattis"
+            maxlength="40"
+            [value]="instructor()"
+            [attr.aria-invalid]="invalid('req-instructor')"
+            [attr.aria-describedby]="describedBy('req-instructor', 'req-instructor-hint')"
+            (input)="instructor.set(value($event))"
+          />
+          <p id="req-instructor-hint" class="qd-hint">Part of a name works too.</p>
+        </div>
+      }
+      @case ('title') {
+        <div class="qd-field req__main req__main--solo">
+          <label class="qd-label" for="req-q">Words in the course title</label>
+          <input
+            id="req-q"
+            class="qd-input"
+            type="search"
+            autocomplete="off"
+            placeholder="algorithms"
+            maxlength="60"
+            [value]="q()"
+            [attr.aria-invalid]="invalid('req-q')"
+            [attr.aria-describedby]="describedBy('req-q', 'req-q-hint')"
+            (input)="q.set(value($event))"
+          />
+          <p id="req-q-hint" class="qd-hint">Searches every course in the catalog, offered this term or not.</p>
+        </div>
+      }
+    }
+
+    <div class="qd-field req__go">
+      <span class="qd-label req__spacer" aria-hidden="true">&nbsp;</span>
+      <button type="submit" class="qd-btn qd-btn--primary"><qd-icon name="search" />Search</button>
+    </div>
+  </div>
+
+  @if (error(); as e) {
+    <p id="req-error" class="qd-error"><qd-icon name="alert" />{{ e.message }}</p>
+  }
+</form>

@@ -282,8 +282,11 @@
 
 // Small inline count badge (e.g. units in the nav)
 .qd-count {
-  display: inline-grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+  white-space: nowrap;
   min-width: 1.6em;
   padding: 0 0.35em;
   border-radius: 999px;

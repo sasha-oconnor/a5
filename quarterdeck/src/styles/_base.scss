@@ -176,3 +176,8 @@ table {
 h1[tabindex='-1']:focus {
   outline: none;
 }
+
+// Components set display on their hosts; the hidden attribute must still win.
+[hidden] {
+  display: none !important;
+}

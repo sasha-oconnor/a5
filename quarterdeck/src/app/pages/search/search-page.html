@@ -1,0 +1,67 @@
+<div class="qd-wrap search">
+  <header class="qd-page-head">
+    <h1 tabindex="-1">Find classes</h1>
+    <p class="qd-lede">
+      See what's offered in {{ term.label() }} and build a week with no clashes. Every section is checked against
+      your plan before you add it.
+    </p>
+  </header>
+
+  <qd-search-form [scope]="scope()" (search)="go($event)" />
+
+  @if (scope(); as sc) {
+    <section class="results" aria-labelledby="results-title" [attr.aria-busy]="browse().status === 'loading' ? true : null">
+      <div class="results__head">
+        <h2 id="results-title" tabindex="-1">{{ heading() }}</h2>
+        <qd-attribution [kind]="sc.mode === 'title' ? 'courses' : 'data'" />
+      </div>
+
+      @if (sc.mode === 'title') {
+        <qd-catalog-results [q]="sc.q ?? ''" />
+      } @else {
+        @switch (browse().status) {
+          @case ('ready') {
+            @if (browse().offerings.length === 0) {
+              <div class="qd-ticket qd-ticket--flat empty">
+                <h3>No classes found</h3>
+                <p>
+                  Nothing matches this search in {{ term.label() }}. Check the spelling, try a different level, or
+                  pick another term at the top of the page.
+                </p>
+              </div>
+            } @else {
+              <p class="results__count">{{ countText() }}</p>
+              <qd-refine-panel [types]="types()" [hasPlan]="hasPlan()" />
+
+              @if (results().length === 0) {
+                <div class="qd-ticket qd-ticket--flat empty">
+                  <h3>No sections match your refiners</h3>
+                  <p>Every section in these results is hidden right now. Turn a refiner off to see them again.</p>
+                  <button type="button" class="qd-btn" (click)="search.reset()"><qd-icon name="undo" />Clear refiners</button>
+                </div>
+              } @else {
+                <ol class="results__list" role="list">
+                  @for (c of visible(); track c.key) {
+                    <li><qd-course-card [offering]="c.offering" [sections]="c.sections" /></li>
+                  }
+                </ol>
+                @if (remaining() > 0) {
+                  <button type="button" class="qd-btn more" (click)="showMore()">
+                    <qd-icon name="plus" />Show {{ remaining() < 20 ? remaining() : 20 }} more
+                    {{ remaining() === 1 ? 'course' : 'courses' }}
+                    <span class="more__of">({{ visible().length }} of {{ results().length }} shown)</span>
+                  </button>
+                }
+              }
+            }
+          }
+          @default {
+            <qd-async-state [status]="browse().status" [error]="browse().error" what="classes" (retry)="retry()" />
+          }
+        }
+      }
+    </section>
+  } @else {
+    <qd-search-starter />
+  }
+</div>

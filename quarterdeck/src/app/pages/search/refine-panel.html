@@ -1,0 +1,83 @@
+<button
+  type="button"
+  class="qd-btn ref__toggle"
+  aria-controls="ref-panel"
+  [attr.aria-expanded]="open()"
+  (click)="open.set(!open())"
+>
+  <qd-icon name="filter" />Refine results
+  @if (count()) {
+    <span class="qd-count">{{ count() }}<span class="visually-hidden"> on</span></span>
+  }
+  <qd-icon class="ref__chev" [class.is-open]="open()" name="chevronDown" />
+</button>
+
+<div id="ref-panel" class="qd-ticket qd-ticket--flat qd-ticket--tint ref__panel" [class.is-open]="open()" role="group" aria-labelledby="ref-title">
+  <h3 id="ref-title" class="ref__title">Refine results</h3>
+
+  <div class="ref__checks">
+    <label class="qd-check">
+      <input type="checkbox" [checked]="r().openOnly" (change)="set('openOnly', checked($event))" />
+      Open seats only
+    </label>
+    <label class="qd-check">
+      <input type="checkbox" [checked]="r().fitsOnly" [disabled]="!hasPlan()" (change)="set('fitsOnly', checked($event))" />
+      Fits my plan
+      @if (!hasPlan()) {
+        <span class="ref__note">(add a section first)</span>
+      }
+    </label>
+    <label class="qd-check">
+      <input type="checkbox" [checked]="!r().hideCancelled" (change)="set('hideCancelled', !checked($event))" />
+      Show cancelled sections
+    </label>
+  </div>
+
+  <fieldset class="qd-fieldset ref__days">
+    <legend class="qd-label">Days you can be on campus</legend>
+    <div class="ref__chips">
+      @for (d of weekdays; track d) {
+        <button type="button" class="qd-chip" [attr.aria-pressed]="!r().offDays.includes(d)" (click)="state.toggleDay(d)">
+          <qd-icon class="qd-chip__check" name="check" />
+          <span aria-hidden="true">{{ dayShort[d] }}</span><span class="visually-hidden">{{ dayLong[d] }}</span>
+        </button>
+      }
+    </div>
+  </fieldset>
+
+  <div class="ref__selects">
+    <div class="qd-field">
+      <label class="qd-label" for="ref-start">Starts</label>
+      <select id="ref-start" class="qd-select" (change)="set('startAfter', minutes($event))">
+        <option value="" [selected]="r().startAfter === null">Any time</option>
+        @for (o of startOptions; track o.value) {
+          <option [value]="o.value" [selected]="o.value === r().startAfter">{{ o.label }}</option>
+        }
+      </select>
+    </div>
+    <div class="qd-field">
+      <label class="qd-label" for="ref-end">Ends</label>
+      <select id="ref-end" class="qd-select" (change)="set('endBy', minutes($event))">
+        <option value="" [selected]="r().endBy === null">Any time</option>
+        @for (o of endOptions; track o.value) {
+          <option [value]="o.value" [selected]="o.value === r().endBy">{{ o.label }}</option>
+        }
+      </select>
+    </div>
+    <div class="qd-field">
+      <label class="qd-label" for="ref-type">Section type</label>
+      <select id="ref-type" class="qd-select" (change)="set('type', value($event))">
+        <option value="" [selected]="!r().type">All types</option>
+        @for (t of typeOptions(); track t.value) {
+          <option [value]="t.value" [selected]="t.value === r().type">{{ t.label }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  @if (count()) {
+    <button type="button" class="qd-link-btn ref__reset" (click)="state.reset()">
+      <qd-icon name="undo" />Clear refiners
+    </button>
+  }
+</div>

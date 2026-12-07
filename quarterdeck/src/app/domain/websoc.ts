@@ -1,5 +1,5 @@
 import type { ApiFinalExam, ApiMeeting, ApiSection, ApiWebsoc } from '../core/api/anteater.types';
-import { parseDays, toMinutes } from './schedule';
+import { formatUnitRange, parseDays, parseUnits, toMinutes } from './schedule';
 import type { FinalExam, Meeting, Offering, Section, SectionStatus } from './types';
 
 export const SECTION_TYPE_LABEL: Record<string, string> = {
@@ -115,7 +115,7 @@ export function titleCase(abbrev: string): string {
   const small = new Set(['OF', 'AND', 'IN', 'TO', 'FOR', 'THE', 'A', 'ON', 'AT', 'BY']);
   return abbrev
     .toLowerCase()
-    .split(/(\s+)/)
+    .split(/(\s+|&|\/)/)
     .map((w, i) => (i > 0 && small.has(w.toUpperCase()) ? w : w.charAt(0).toUpperCase() + w.slice(1)))
     .join('');
 }
@@ -131,29 +131,38 @@ function sectionSort(a: Section, b: Section): number {
   return (ta === -1 ? 99 : ta) - (tb === -1 ? 99 : tb) || a.num.localeCompare(b.num, 'en', { numeric: true });
 }
 
-/** WebSoc nests schools > departments > courses and returns courses unsorted; flatten and sort. */
+/**
+ * WebSoc nests schools > departments > courses and returns courses unsorted; flatten and sort.
+ * A variable-topic course can appear twice under one id with different topic titles (BIO SCI 9B
+ * in Winter 2027); those keep their own topic titles instead of sharing the generic catalog one.
+ */
 export function flattenWebsoc(resp: ApiWebsoc, termYear: string, titles?: ReadonlyMap<string, string>): Offering[] {
-  const offerings: Offering[] = [];
-  for (const school of resp.schools ?? []) {
-    for (const dept of school.departments ?? []) {
-      for (const c of dept.courses ?? []) {
-        offerings.push({
-          courseId: c.courseId || `${c.deptCode.replaceAll(' ', '')}${c.courseNumber}`,
-          dept: c.deptCode,
-          number: c.courseNumber,
-          shortTitle: c.courseTitle,
-          title: titles?.get(c.courseId) ?? titleCase(c.courseTitle),
-          comment: (c.courseComment ?? '').trim(),
-          sections: (c.sections ?? []).map((s) => normalizeSection(s, termYear)).sort(sectionSort),
-        });
-      }
-    }
-  }
+  const courses = (resp.schools ?? []).flatMap((school) =>
+    (school.departments ?? []).flatMap((dept) => dept.courses ?? []),
+  );
+  const idOf = (c: (typeof courses)[number]) => c.courseId || `${c.deptCode.replaceAll(' ', '')}${c.courseNumber}`;
+  const seen = new Map<string, number>();
+  for (const c of courses) seen.set(idOf(c), (seen.get(idOf(c)) ?? 0) + 1);
+
+  const offerings: Offering[] = courses.map((c) => {
+    const id = idOf(c);
+    const topic = (seen.get(id) ?? 0) > 1;
+    return {
+      courseId: id,
+      dept: c.deptCode,
+      number: c.courseNumber,
+      shortTitle: c.courseTitle,
+      title: (!topic && titles?.get(id)) || titleCase(c.courseTitle),
+      comment: (c.courseComment ?? '').trim(),
+      sections: (c.sections ?? []).map((s) => normalizeSection(s, termYear)).sort(sectionSort),
+    };
+  });
   return offerings.sort(
     (a, b) =>
       a.dept.localeCompare(b.dept) ||
       courseNumeric(a.number) - courseNumeric(b.number) ||
-      a.number.localeCompare(b.number, 'en', { numeric: true }),
+      a.number.localeCompare(b.number, 'en', { numeric: true }) ||
+      a.shortTitle.localeCompare(b.shortTitle),
   );
 }
 
@@ -174,4 +183,10 @@ export function instructorDisplay(name: string): string {
     .split(/(\s+|-)/)
     .map((part) => (/^[A-Z]{2,}/.test(part) ? part.charAt(0) + part.slice(1).toLowerCase() : part))
     .join('');
+}
+
+/** A course's units, from the first section that carries any (discussions list "0"). */
+export function courseUnits(sections: readonly Pick<Section, 'units'>[]): string {
+  const carrying = sections.find((s) => parseUnits(s.units).max > 0);
+  return formatUnitRange(parseUnits(carrying?.units ?? '0'));
 }

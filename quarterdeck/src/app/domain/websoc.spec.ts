@@ -46,9 +46,38 @@ describe('flattenWebsoc (COMPSCI 161, Winter 2027)', () => {
   });
 });
 
+describe('flattenWebsoc (variable-topic courses)', () => {
+  // GE II in Winter 2027 lists BIO SCI 9B twice under one course id, once per topic.
+  const course = (title: string, code: string) => ({
+    ...resp.schools[0].departments[0].courses[0],
+    deptCode: 'BIO SCI',
+    courseNumber: '9B',
+    courseId: 'BIOSCI9B',
+    courseTitle: title,
+    sections: [{ ...resp.schools[0].departments[0].courses[0].sections[0], sectionCode: code }],
+  });
+  const twoTopics: ApiWebsoc = {
+    schools: [
+      {
+        ...resp.schools[0],
+        departments: [
+          { ...resp.schools[0].departments[0], courses: [course('SCIENCE OF COOKING', '05051'), course('BIO&CHEM OF COOKING', '05050')] },
+        ],
+      },
+    ],
+  };
+
+  it('keeps each topic title instead of the shared catalog title', () => {
+    const out = flattenWebsoc(twoTopics, '2027', new Map([['BIOSCI9B', 'Generic Catalog Title']]));
+    expect(out.map((o) => o.title)).toEqual(['Bio&Chem of Cooking', 'Science of Cooking']);
+    expect(out.map((o) => o.sections[0].code)).toEqual(['05050', '05051']);
+  });
+});
+
 describe('small formatters', () => {
   it('title-cases registrar abbreviations until the catalog title arrives', () => {
-    expect(titleCase('DES&ANALYS OF ALGOR')).toBe('Des&analys of Algor');
+    expect(titleCase('DES&ANALYS OF ALGOR')).toBe('Des&Analys of Algor');
+    expect(titleCase('CRIM/LAW & SOCIETY')).toBe('Crim/Law & Society');
   });
 
   it('shows instructor names in normal case', () => {

@@ -22,6 +22,8 @@ export interface WebsocQuery {
   department?: string;
   ge?: string;
   courseNumber?: string;
+  /** LowerDiv | UpperDiv | Graduate: narrows a department, never a filter on its own. */
+  division?: string;
   instructorName?: string;
   sectionCodes?: string;
 }

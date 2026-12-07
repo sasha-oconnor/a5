@@ -1,10 +1,12 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { type IsActiveMatchOptions, RouterLink, RouterLinkActive } from '@angular/router';
+import { PlanStore } from '../core/state/plan-store';
+import { TermPicker } from './term-picker';
 
 @Component({
   selector: 'qd-site-header',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, TermPicker],
   template: `
     <header class="bar qd-on-blue">
       <div class="qd-wrap bar__inner">
@@ -23,19 +25,29 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
           <span>Quarterdeck</span>
         </a>
 
+        <qd-term-picker class="bar__term" />
+
         <nav class="nav" aria-label="Main">
           <ul role="list">
             <li>
               <a
                 routerLink="/"
                 routerLinkActive="is-active"
-                [routerLinkActiveOptions]="{ exact: true }"
+                [routerLinkActiveOptions]="homeActive"
                 ariaCurrentWhenActive="page"
                 >Find classes</a
               >
             </li>
             <li>
-              <a routerLink="/plan" routerLinkActive="is-active" ariaCurrentWhenActive="page">My quarter</a>
+              <a routerLink="/plan" routerLinkActive="is-active" ariaCurrentWhenActive="page"
+                >My quarter
+                @if (units(); as u) {
+                  <span class="qd-count"
+                    ><span class="visually-hidden">, </span>{{ u.value }}<span class="count__word"> {{ u.word }}</span
+                    ><span class="visually-hidden"> planned</span></span
+                  >
+                }
+              </a>
             </li>
             <li>
               <a routerLink="/about" routerLinkActive="is-active" ariaCurrentWhenActive="page">About</a>
@@ -57,6 +69,12 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
       align-items: center;
       gap: var(--qd-space-3) var(--qd-space-5);
       padding-block: var(--qd-space-3);
+    }
+    .bar__term {
+      order: 2;
+    }
+    .nav {
+      order: 3;
     }
     .wordmark {
       display: inline-flex;
@@ -124,7 +142,18 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
       color: var(--qd-ink);
       box-shadow: 3px 3px 0 0 var(--qd-ink);
     }
+    .qd-count {
+      margin-left: 0.15rem;
+    }
     @media (max-width: 39.99rem) {
+      .count__word {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+      }
       .nav {
         flex: 1 1 100%;
       }
@@ -139,4 +168,21 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
     }
   `,
 })
-export class SiteHeader {}
+export class SiteHeader {
+  private readonly store = inject(PlanStore);
+
+  /** "Find classes" stays marked while a search is in the URL (?dept=...). */
+  protected readonly homeActive: IsActiveMatchOptions = {
+    paths: 'exact',
+    queryParams: 'ignored',
+    matrixParams: 'ignored',
+    fragment: 'ignored',
+  };
+
+  /** Units in the open plan ("12", "12–16"), once it has anything in it. */
+  protected readonly units = computed(() => {
+    if (!this.store.liveSections().length) return null;
+    const [value, word] = this.store.unitsLabel().split(' ');
+    return { value, word };
+  });
+}

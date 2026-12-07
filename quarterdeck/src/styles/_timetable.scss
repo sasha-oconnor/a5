@@ -1,0 +1,406 @@
+@use 'tokens' as *;
+
+// ---------------------------------------------------------------------------
+// Course cards: one ticket per course; its sections below the perforation read
+// like rows of a printed timetable. The card is a size container, so rows
+// re-flow by the card's own width (sidebar or full page, phone or desktop).
+// ---------------------------------------------------------------------------
+.qd-course {
+  container: course / inline-size;
+}
+
+.qd-course__head {
+  display: grid;
+  gap: var(--qd-space-2);
+}
+
+.qd-course__title {
+  font-size: var(--qd-text-xl);
+
+  a {
+    color: var(--qd-ink);
+    text-decoration: none;
+
+    &:hover .qd-course__name {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.18em;
+    }
+  }
+}
+
+.qd-course__code {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-family: var(--qd-font-mono);
+  font-size: var(--qd-text-sm);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--qd-blue);
+}
+
+.qd-course__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--qd-space-1) var(--qd-space-3);
+  max-width: none;
+  color: var(--qd-ink-soft);
+  font-size: var(--qd-text-sm);
+}
+
+.qd-course__note {
+  margin-top: var(--qd-space-3);
+  color: var(--qd-ink-soft);
+  font-size: var(--qd-text-sm);
+}
+
+// ---------------------------------------------------------------------------
+// Timetable: column header + rows share one grid (subgrid) on wide cards.
+// ---------------------------------------------------------------------------
+.qd-tt {
+  --qd-tt-gap: var(--qd-space-4);
+}
+
+.qd-tt__head {
+  display: none;
+}
+
+.qd-tt__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.qd-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'sec status'
+    'when when'
+    'inst inst'
+    'seats seats'
+    'plan plan'
+    'note note';
+  gap: var(--qd-space-2) var(--qd-space-3);
+  align-items: start;
+  padding-block: var(--qd-space-3);
+  border-top: 1px solid var(--qd-ground-deep);
+
+  &:first-child {
+    border-top: 0;
+  }
+}
+
+.qd-row__sec {
+  grid-area: sec;
+}
+.qd-row__inst {
+  grid-area: inst;
+}
+.qd-row__when {
+  grid-area: when;
+}
+.qd-row__seats {
+  grid-area: seats;
+}
+.qd-row__status {
+  grid-area: status;
+  justify-self: end;
+}
+.qd-row__plan {
+  grid-area: plan;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--qd-space-2) var(--qd-space-3);
+
+  // Phones: the fit stamp on the left, the button on the right.
+  qd-fit-badge {
+    margin-right: auto;
+  }
+}
+.qd-row__note {
+  grid-area: note;
+}
+
+.qd-row__name {
+  display: block;
+  font-family: var(--qd-font-display);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.qd-row__course {
+  display: block;
+  font-family: var(--qd-font-mono);
+  font-size: var(--qd-text-xs);
+  font-weight: 600;
+  color: var(--qd-blue);
+}
+
+.qd-row__code {
+  font-family: var(--qd-font-mono);
+  font-size: var(--qd-text-xs);
+  color: var(--qd-ink-soft);
+}
+
+.qd-row__meet {
+  display: block;
+  font-family: var(--qd-font-mono);
+  font-size: var(--qd-text-sm);
+  line-height: 1.45;
+}
+
+.qd-row__room {
+  color: var(--qd-ink-soft);
+  white-space: nowrap;
+}
+
+// Phones: the seat bar, count, and waitlist on one line.
+.qd-row__seats .qd-meter {
+  grid-auto-flow: column;
+  justify-content: start;
+  align-items: center;
+  column-gap: var(--qd-space-3);
+}
+
+.qd-row__seats .qd-meter__bar {
+  width: 5.5rem;
+}
+
+.qd-row__sep {
+  color: var(--qd-ink-soft);
+}
+
+.qd-row__final {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--qd-ink-soft);
+  font-size: var(--qd-text-xs);
+}
+
+.qd-row__inst {
+  font-size: var(--qd-text-sm);
+}
+
+.qd-row__note {
+  display: flex;
+  gap: var(--qd-space-2);
+  align-items: flex-start;
+  max-width: none;
+  padding: var(--qd-space-2) var(--qd-space-3);
+  border: var(--qd-rule) solid var(--qd-bad);
+  border-radius: var(--qd-radius-sm);
+  background: var(--qd-paper);
+  color: var(--qd-bad);
+  font-size: var(--qd-text-sm);
+  font-weight: 650;
+
+  svg {
+    width: 1.15em;
+    height: 1.15em;
+    flex: none;
+    margin-top: 0.15em;
+  }
+}
+
+.qd-row--conflict {
+  margin-inline: calc(-1 * var(--qd-space-2));
+  padding-inline: var(--qd-space-2);
+  border-radius: var(--qd-radius-sm);
+}
+
+.qd-row--cancelled {
+  .qd-row__name,
+  .qd-row__meet {
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    color: var(--qd-ink-soft);
+  }
+}
+
+.qd-row__off {
+  font-size: var(--qd-text-xs);
+  color: var(--qd-ink-soft);
+}
+
+// Medium cards: two lines per section; the fit stamp sits over its button.
+@container course (min-width: 34rem) {
+  .qd-row {
+    grid-template-columns: 7.5rem minmax(0, 1fr) 9.5rem auto;
+    grid-template-areas:
+      'sec when seats plan'
+      'sec inst status plan'
+      'note note note note';
+  }
+
+  .qd-row__status {
+    justify-self: start;
+  }
+
+  .qd-row__plan {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+
+    qd-fit-badge {
+      margin-right: 0;
+    }
+  }
+
+  .qd-row__seats .qd-meter {
+    grid-auto-flow: row;
+  }
+
+  .qd-row__seats .qd-meter__bar {
+    width: 100%;
+  }
+}
+
+// Wide cards: a real timetable, one line per section, columns shared by all rows.
+@container course (min-width: 54rem) {
+  .qd-tt {
+    display: grid;
+    grid-template-columns:
+      [sec] minmax(7rem, auto) [inst] minmax(7rem, 0.8fr) [when] minmax(14rem, 2fr)
+      [seats] minmax(8.5rem, auto) [status] auto [plan] minmax(8rem, auto);
+    column-gap: var(--qd-tt-gap);
+  }
+
+  .qd-tt__head,
+  .qd-tt__rows,
+  .qd-row {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+
+  .qd-tt__head {
+    padding-bottom: var(--qd-space-2);
+    border-bottom: var(--qd-rule) solid var(--qd-ink);
+    font-family: var(--qd-font-display);
+    font-size: var(--qd-text-xs);
+    font-weight: 700;
+    color: var(--qd-ink-soft);
+
+    > :last-child {
+      text-align: right;
+    }
+  }
+
+  .qd-row {
+    grid-template-areas: none;
+    row-gap: var(--qd-space-2);
+    align-items: center;
+
+    > * {
+      grid-area: auto;
+    }
+  }
+
+  .qd-row__status {
+    justify-self: start;
+  }
+
+  .qd-row__note {
+    grid-column: 1 / -1;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Seat meter: the text carries the count; the bar is a quick visual read.
+// ---------------------------------------------------------------------------
+.qd-meter {
+  display: grid;
+  gap: 0.2rem;
+  font-size: var(--qd-text-xs);
+  line-height: 1.3;
+}
+
+.qd-meter__bar {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 8.5rem;
+  height: 0.6rem;
+  border: var(--qd-rule) solid var(--qd-ink);
+  border-radius: 2px;
+  background: var(--qd-paper);
+  overflow: hidden;
+}
+
+.qd-meter__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--qd-ink-soft);
+}
+
+.qd-meter--low .qd-meter__fill {
+  background: var(--qd-warn);
+}
+
+.qd-meter--none .qd-meter__fill {
+  background: var(--qd-bad);
+}
+
+.qd-meter__text {
+  font-family: var(--qd-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+// ---------------------------------------------------------------------------
+// Loading skeletons: ticket outlines with ruled lines, no spinner.
+// ---------------------------------------------------------------------------
+.qd-skeleton {
+  display: grid;
+  gap: var(--qd-space-6);
+}
+
+.qd-skeleton__line {
+  display: block;
+  height: 0.85rem;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--qd-ground) 0 40%, var(--qd-paper-tint) 50%, var(--qd-ground) 60% 100%);
+  background-size: 250% 100%;
+  animation: qd-shimmer 1.4s linear infinite;
+
+  & + & {
+    margin-top: var(--qd-space-3);
+  }
+}
+
+@keyframes qd-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -150% 0;
+  }
+}
+
+// Attribution line, required wherever Anteater API data appears.
+.qd-attrib {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--qd-space-1);
+  color: var(--qd-ink-soft);
+  font-size: var(--qd-text-xs);
+
+  svg {
+    width: 1em;
+    height: 1em;
+  }
+}
+
+@media (forced-colors: active) {
+  .qd-meter__fill {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .qd-row__note {
+    border-color: CanvasText;
+  }
+}

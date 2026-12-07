@@ -1,0 +1,87 @@
+@use 'tokens' as *;
+
+:host {
+  display: grid;
+  gap: var(--qd-space-3);
+}
+
+.ref__toggle {
+  justify-self: start;
+
+  @include above($bp-md) {
+    display: none;
+  }
+}
+
+.ref__chev {
+  transition: transform var(--qd-fast) var(--qd-ease-out);
+
+  &.is-open {
+    transform: rotate(180deg);
+  }
+}
+
+.ref__panel {
+  display: none;
+  gap: var(--qd-space-4);
+  --qd-pad: var(--qd-space-4);
+
+  &.is-open {
+    display: grid;
+  }
+
+  @include above($bp-md) {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    align-items: start;
+    gap: var(--qd-space-3) var(--qd-space-6);
+  }
+}
+
+// The toggle names the panel on phones; on wide screens the heading does.
+.ref__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.ref__checks {
+  display: grid;
+  gap: 0;
+  align-content: start;
+}
+
+.ref__note {
+  color: var(--qd-ink-soft);
+  font-size: var(--qd-text-xs);
+}
+
+.ref__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.ref__selects {
+  display: grid;
+  gap: var(--qd-space-3);
+
+  @include above($bp-sm) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include above($bp-md) {
+    grid-template-columns: repeat(3, minmax(9rem, 1fr));
+  }
+}
+
+.ref__reset {
+  justify-self: start;
+
+  @include above($bp-md) {
+    grid-column: 1 / -1;
+  }
+}

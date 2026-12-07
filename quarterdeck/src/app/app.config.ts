@@ -1,5 +1,5 @@
 import { provideHttpClient, withFetch } from '@angular/common/http';
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ApplicationConfig, inject, provideAppInitializer, provideBrowserGlobalErrorListeners } from '@angular/core';
 import {
   TitleStrategy,
   provideRouter,
@@ -9,6 +9,7 @@ import {
 
 import { routes } from './app.routes';
 import { QdTitleStrategy } from './core/a11y/title-strategy';
+import { PlanStore } from './core/state/plan-store';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -20,5 +21,8 @@ export const appConfig: ApplicationConfig = {
     ),
     provideHttpClient(withFetch()),
     { provide: TitleStrategy, useClass: QdTitleStrategy },
+    // Saved plans and the chosen term come from IndexedDB before the first page renders,
+    // so nothing flashes from "no plan" to "Plan A". The live term list loads afterwards.
+    provideAppInitializer(() => inject(PlanStore).load()),
   ],
 };
