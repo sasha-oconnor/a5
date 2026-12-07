@@ -53,7 +53,6 @@ Conflict-free, fast. Quarterdeck checks every section against your plan before y
   - Course page: catalog, prerequisites, grades by instructor, this term's sections.
   - My quarter: plans, agenda and week views, conflicts, finals, refresh seats, `.ics` and JSON export/import.
   - About, and not-found.
-  - Stretch: an instructor page.
 - Plans live only in the browser (IndexedDB) and work offline from saved snapshots.
 - Terminology: term, section, lecture/discussion/lab, units, seats, waitlist, final, GE category, plan.
 - WebSoc abbreviations (Waitl, Lec, MWF) are always spelled out on screen.
