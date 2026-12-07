@@ -10,19 +10,20 @@ import type { PlannedSection } from '../../domain/plan';
 import { formatDate, formatDays, spokenTimeRange } from '../../domain/schedule';
 import { courseLink } from '../../domain/slug';
 import type { Offering } from '../../domain/types';
-import { buildWeek, finalsFor } from '../../domain/week';
+import { buildWeek, finalsFor, gridBlockWidth } from '../../domain/week';
 import { sectionName } from '../../domain/websoc';
 import { Attribution } from '../../shared/attribution';
 import { CourseCard } from '../../shared/course-card';
 import { Icon } from '../../shared/icon';
+import { RemWidth } from '../../shared/rem-width';
 import { FinalsList } from './finals-list';
 import { KeyDates } from './key-dates';
 import { PlanExport } from './plan-export';
 import { PlanSwitcher, statsSentence } from './plan-switcher';
 import { WeekGrid } from './week-grid';
 
-/** Grid or list, remembered while the app stays open. */
-const weekView = signal<'grid' | 'list'>('grid');
+/** The student's Grid or List pick, remembered while the app stays open (null: not picked yet). */
+const weekChoice = signal<'grid' | 'list' | null>(null);
 
 interface RefreshNote {
   kind: 'changes' | 'error';
@@ -46,7 +47,7 @@ function when(ts: number): string {
 @Component({
   selector: 'qd-plan-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, Icon, Attribution, CourseCard, PlanSwitcher, WeekGrid, FinalsList, KeyDates, PlanExport],
+  imports: [RouterLink, Icon, RemWidth, Attribution, CourseCard, PlanSwitcher, WeekGrid, FinalsList, KeyDates, PlanExport],
   templateUrl: './plan-page.html',
   styleUrl: './plan-page.scss',
 })
@@ -60,7 +61,23 @@ export class PlanPage {
   protected readonly hasSections = computed(() => this.store.sections().length > 0);
   protected readonly week = computed(() => buildWeek(this.store.sections()));
   protected readonly finals = computed(() => finalsFor(this.store.sections(), this.store.conflicts()));
-  protected readonly view = weekView;
+  /** The week's width in rem, once measured. */
+  protected readonly weekWidth = signal(0);
+
+  /**
+   * Grid or List: the student's pick if they made one. Otherwise the grid, unless side-by-side
+   * clashes would squeeze its blocks under 6rem, too narrow for a course code and its time.
+   */
+  protected readonly view = computed((): 'grid' | 'list' => {
+    const picked = weekChoice();
+    if (picked) return picked;
+    const width = this.weekWidth();
+    return !width || gridBlockWidth(this.week(), width) >= 6 ? 'grid' : 'list';
+  });
+
+  protected chooseView(view: 'grid' | 'list'): void {
+    weekChoice.set(view);
+  }
 
   /** The plan's sections grouped into courses, in catalog order, for the course cards. */
   protected readonly courses = computed<Offering[]>(() => {

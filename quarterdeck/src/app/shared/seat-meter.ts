@@ -16,7 +16,7 @@ import { seatsLeft } from '../domain/websoc';
       <span class="qd-meter__bar" aria-hidden="true"><span class="qd-meter__fill" [style.width.%]="taken()"></span></span>
       <span class="qd-meter__text">{{ left() }} of {{ section().max }}<span class="visually-hidden"> seats</span> left</span>
     } @else {
-      <span class="qd-meter__text">No seat limit listed</span>
+      <span class="qd-meter__text qd-meter__text--none">No seat limit listed</span>
     }
     @if (waitlist(); as w) {
       <span class="qd-meter__text">{{ w }} on waitlist</span>

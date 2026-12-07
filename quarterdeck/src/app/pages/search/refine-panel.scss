@@ -30,11 +30,17 @@
     display: grid;
   }
 
+  // Laptops: checks and days side by side, times and type on a row below. Only roomy screens
+  // fit all three groups across.
   @include above($bp-md) {
     display: grid;
-    grid-template-columns: auto auto minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr);
     align-items: start;
-    gap: var(--qd-space-3) var(--qd-space-6);
+    gap: var(--qd-space-4) var(--qd-space-6);
+  }
+
+  @include above($bp-lg) {
+    grid-template-columns: auto auto minmax(0, 1fr);
   }
 }
 
@@ -74,7 +80,11 @@
   }
 
   @include above($bp-md) {
-    grid-template-columns: repeat(3, minmax(9rem, 1fr));
+    grid-column: 1 / -1;
+  }
+
+  @include above($bp-lg) {
+    grid-column: auto;
   }
 }
 

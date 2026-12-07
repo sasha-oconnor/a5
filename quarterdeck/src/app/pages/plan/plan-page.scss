@@ -103,6 +103,13 @@
   container: week / inline-size;
 }
 
+// Right under the week it exports; wide screens lay its parts out side by side.
+.pp__export {
+  display: grid;
+  gap: var(--qd-space-3);
+  container: export / inline-size;
+}
+
 .pp__sections {
   display: grid;
   gap: var(--qd-space-4);

@@ -44,19 +44,19 @@
           <legend class="visually-hidden">Show the week as</legend>
           <div class="qd-segmented">
             <label
-              ><input type="radio" name="pp-view" value="grid" [checked]="view() === 'grid'" (change)="view.set('grid')" /><qd-icon
+              ><input type="radio" name="pp-view" value="grid" [checked]="view() === 'grid'" (change)="chooseView('grid')" /><qd-icon
                 name="week"
               />Grid</label
             >
             <label
-              ><input type="radio" name="pp-view" value="list" [checked]="view() === 'list'" (change)="view.set('list')" /><qd-icon
+              ><input type="radio" name="pp-view" value="list" [checked]="view() === 'list'" (change)="chooseView('list')" /><qd-icon
                 name="list"
               />List</label
             >
           </div>
         </fieldset>
       </div>
-      <qd-week-grid [week]="week()" [layout]="view()" />
+      <qd-week-grid [week]="week()" [layout]="view()" (qdRemWidth)="weekWidth.set($event)" />
       @if (week().unscheduled.length) {
         <div class="wk-tba">
           <h3>No set time</h3>
@@ -70,6 +70,11 @@
           </ul>
         </div>
       }
+    </section>
+
+    <section class="qd-ticket qd-no-print pp__export" aria-labelledby="pp-export">
+      <h2 id="pp-export">Take it with you</h2>
+      <qd-plan-export [plan]="plan()" [calendar]="calendar().value" />
     </section>
   }
 
@@ -146,10 +151,12 @@
         <h2 id="pp-dates">Key dates</h2>
         <qd-key-dates [state]="calendar()" [termKey]="term.key()" (retry)="retryCalendar()" />
       </section>
-      <section class="qd-ticket qd-no-print" aria-labelledby="pp-export">
-        <h2 id="pp-export">Take it with you</h2>
-        <qd-plan-export [plan]="plan()" [calendar]="calendar().value" />
-      </section>
+      @if (!hasSections()) {
+        <section class="qd-ticket qd-no-print" aria-labelledby="pp-export">
+          <h2 id="pp-export">Take it with you</h2>
+          <qd-plan-export [plan]="plan()" [calendar]="calendar().value" />
+        </section>
+      }
     </div>
   </div>
 </div>

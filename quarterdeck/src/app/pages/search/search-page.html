@@ -1,10 +1,7 @@
 <div class="qd-wrap search">
   <header class="qd-page-head">
     <h1 tabindex="-1">Find classes</h1>
-    <p class="qd-lede">
-      See what's offered in {{ term.label() }} and build a week with no clashes. Every section is checked against
-      your plan before you add it.
-    </p>
+    <p class="qd-lede">See what's offered in {{ term.label() }} and build a week with no clashes.</p>
   </header>
 
   <qd-search-form [scope]="scope()" (search)="go($event)" />

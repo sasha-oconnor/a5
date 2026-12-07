@@ -86,9 +86,8 @@ $bp-lg: 75rem; // 1200px: roomy desktop
   // Motion: short, ease-out, state only
   --qd-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --qd-fast: 120ms;
-  --qd-medium: 200ms;
 
-  --qd-measure: 68ch;
+  --qd-measure: 60ch; // about 75 characters of Atkinson (its "0" is wider than an average letter)
   --qd-page-max: 76rem;
   --qd-target: 2.75rem; // 44px touch target
 }

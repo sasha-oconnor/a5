@@ -16,8 +16,8 @@ import { RouterLink } from '@angular/router';
         </p>
       </header>
 
-      <div class="about">
-        <section class="qd-ticket" aria-labelledby="how">
+      <div class="qd-ticket about">
+        <section aria-labelledby="how">
           <h2 id="how">How it works</h2>
           <ol class="steps">
             <li>
@@ -34,8 +34,8 @@ import { RouterLink } from '@angular/router';
             </li>
           </ol>
         </section>
-
-        <section class="qd-ticket" style="--qd-copy: var(--qd-copy-3)" aria-labelledby="a11y">
+        <div class="qd-perf" aria-hidden="true"></div>
+        <section aria-labelledby="a11y">
           <h2 id="a11y">Using Quarterdeck with a keyboard or screen reader</h2>
           <ul class="facts">
             <li>Every page has one main heading, labeled landmarks, and a "Skip to main content" link.</li>
@@ -48,8 +48,9 @@ import { RouterLink } from '@angular/router';
               announced as they happen.
             </li>
             <li>
-              The week view has an agenda version: a plain list by day that reads in time order.
-              Each class in the week grid is also a link with its full description.
+              The week in My quarter is built as one list per day, in time order, so a screen reader
+              reads it day by day with each class's time, room, and any overlap. Pick List (or use a
+              narrow screen) to see it that way too.
             </li>
             <li>Every grade chart has a one-sentence summary and a real table.</li>
             <li>
@@ -70,18 +71,19 @@ import { RouterLink } from '@angular/router';
             </li>
           </ul>
         </section>
-
-        <section class="qd-ticket" style="--qd-copy: var(--qd-copy-2)" aria-labelledby="data">
+        <div class="qd-perf" aria-hidden="true"></div>
+        <section aria-labelledby="data">
           <h2 id="data">Where the data comes from</h2>
           <p>
             Sections, seats, the course catalog, grade history, and term dates come from the
             <a href="https://icssc.link/about-anteaterapi" rel="noopener">Anteater API</a>, a free
             API run by ICS Student Council. Seat counts are a snapshot from when you searched or
-            refreshed, so check WebReg before you enroll.
+            refreshed, so check WebReg before you enroll. Holidays in the calendar file come from
+            the <a href="https://reg.uci.edu/calendars/quarterly/2026-2027/quarterly26-27.html" rel="noopener">UCI Registrar's 2026-27 calendar</a>.
           </p>
         </section>
-
-        <section class="qd-ticket" style="--qd-copy: var(--qd-copy-1)" aria-labelledby="privacy">
+        <div class="qd-perf" aria-hidden="true"></div>
+        <section aria-labelledby="privacy">
           <h2 id="privacy">Your plans stay with you</h2>
           <p>
             Plans are saved in this browser (IndexedDB) and never sent anywhere. Searches go to
@@ -89,8 +91,8 @@ import { RouterLink } from '@angular/router';
             copy from My quarter if you want a backup.
           </p>
         </section>
-
-        <section class="qd-ticket" style="--qd-copy: var(--qd-copy-7)" aria-labelledby="credits">
+        <div class="qd-perf" aria-hidden="true"></div>
+        <section aria-labelledby="credits">
           <h2 id="credits">Credits</h2>
           <p>
             Built by Sasha O'Connor for IN4MTX 133 at UC Irvine, Fall 2026. Not affiliated with UC
@@ -103,8 +105,10 @@ import { RouterLink } from '@angular/router';
   styles: `
     .about {
       display: grid;
-      gap: var(--qd-space-6);
       max-width: 52rem;
+      .qd-perf {
+        margin-block: var(--qd-space-5);
+      }
     }
     h2 {
       margin-bottom: var(--qd-space-3);

@@ -5,8 +5,39 @@
 }
 
 // ---------------------------------------------------------------------------
-// First visit: quick starts and the three steps, laid out like a ticket stub.
+// First visit: the real stamps with one line each, right under the form, then quick starts.
 // ---------------------------------------------------------------------------
+.key {
+  display: grid;
+  gap: var(--qd-space-3);
+  margin-top: var(--qd-space-6);
+}
+
+.key__title {
+  font-size: var(--qd-text-md);
+}
+
+.key__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: var(--qd-space-4) var(--qd-space-5);
+
+  li {
+    display: grid;
+    gap: var(--qd-space-2);
+    align-content: start;
+    justify-items: start;
+    font-size: var(--qd-text-sm);
+  }
+}
+
+// The hatch every conflict carries, shown around its stamp.
+.key__hatch {
+  display: inline-flex;
+  padding: 0.3rem 0.45rem;
+  border-radius: var(--qd-radius-sm);
+}
+
 .starter {
   display: grid;
   gap: var(--qd-space-5);
@@ -76,55 +107,4 @@
 .pick__hint {
   font-size: var(--qd-text-xs);
   color: var(--qd-ink-soft);
-}
-
-.steps {
-  display: grid;
-  margin-top: var(--qd-space-4);
-  border: var(--qd-rule) solid var(--qd-ink);
-  border-radius: var(--qd-radius);
-  background: var(--qd-paper);
-
-  @include above($bp-md) {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.step {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: var(--qd-space-1) var(--qd-space-3);
-  padding: var(--qd-space-4) var(--qd-space-5);
-
-  // Perforations between the stubs: dashed rules, across on phones and down on desktop.
-  & + & {
-    border-top: var(--qd-rule) dashed var(--qd-ink);
-
-    @include above($bp-md) {
-      border-top: 0;
-      border-left: var(--qd-rule) dashed var(--qd-ink);
-    }
-  }
-
-  h3 {
-    align-self: center;
-  }
-
-  p {
-    grid-column: 2;
-    font-size: var(--qd-text-sm);
-    color: var(--qd-ink-soft);
-  }
-}
-
-.step__n {
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border: var(--qd-rule) solid var(--qd-ink);
-  border-radius: 50%;
-  background: var(--qd-gold);
-  font-family: var(--qd-font-mono);
-  font-weight: 600;
 }

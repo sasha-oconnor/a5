@@ -44,7 +44,7 @@ export function joinNames(names: readonly string[]): string {
     <div class="qd-row__when">
       @for (m of section().meetings; track $index) {
         @if (m.tba) {
-          <span class="qd-row__meet">Time to be announced</span>
+          <span class="qd-row__meet qd-row__meet--none">Time to be announced</span>
         } @else {
           <span class="qd-row__meet">
             <span aria-hidden="true">{{ days(m.days) }} {{ time(m.start, m.end) }}</span>
@@ -56,10 +56,10 @@ export function joinNames(names: readonly string[]): string {
           </span>
         }
       } @empty {
-        <span class="qd-row__meet">No meeting time listed</span>
+        <span class="qd-row__meet qd-row__meet--none">No meeting time listed</span>
       }
       @if (finalText(); as f) {
-        <span class="qd-row__final">{{ f }}</span>
+        <span class="qd-row__final">Final <span class="qd-row__final-when">{{ f }}</span></span>
       }
     </div>
 
@@ -142,7 +142,7 @@ export class SectionRow {
   protected readonly finalText = computed(() => {
     const f = this.section().final;
     if (f.kind !== 'scheduled' || !f.date || f.start === undefined || f.end === undefined) return null;
-    return `Final ${formatDate(f.date)}, ${formatTimeRange(f.start, f.end)}`;
+    return `${formatDate(f.date)}, ${formatTimeRange(f.start, f.end)}`;
   });
 
   protected days = formatDays;

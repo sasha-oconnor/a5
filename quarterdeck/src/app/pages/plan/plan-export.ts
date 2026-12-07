@@ -82,6 +82,19 @@ function slug(text: string): string {
       display: grid;
       gap: var(--qd-space-4);
     }
+    @container export (min-width: 44rem) {
+      :host {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        gap: var(--qd-space-4) var(--qd-space-7);
+        align-items: start;
+      }
+      .px__item:first-child {
+        grid-row: span 3;
+      }
+      .px__done {
+        grid-column: 1 / -1;
+      }
+    }
     .px__item {
       display: grid;
       gap: var(--qd-space-2);

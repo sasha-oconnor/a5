@@ -185,17 +185,6 @@
   }
 }
 
-.qd-btn--blue {
-  --qd-btn-bg: var(--qd-blue);
-  --qd-btn-fg: #fff;
-  --qd-btn-copy: var(--qd-gold);
-
-  &:hover {
-    --qd-btn-bg: var(--qd-blue-deep);
-    color: #fff;
-  }
-}
-
 .qd-btn--danger {
   --qd-btn-fg: var(--qd-bad);
 }
@@ -204,10 +193,6 @@
   min-height: 2.25rem;
   padding: 0.3rem 0.7rem;
   font-size: var(--qd-text-xs);
-}
-
-.qd-btn--icon {
-  padding-inline: 0.55rem;
 }
 
 // Quiet actions: underlined text, no ticket.
@@ -280,7 +265,8 @@
   }
 }
 
-// Small inline count badge (e.g. units in the nav)
+// Small inline count tag (units on the My quarter tab, results on Refine results). A count is
+// data, not a status, so it is ink and mono with a stamp's 3px corners, not a stamp or a pill.
 .qd-count {
   display: inline-flex;
   align-items: center;
@@ -289,7 +275,7 @@
   white-space: nowrap;
   min-width: 1.6em;
   padding: 0 0.35em;
-  border-radius: 999px;
+  border-radius: 3px;
   background: var(--qd-ink);
   color: var(--qd-paper);
   font-family: var(--qd-font-mono);

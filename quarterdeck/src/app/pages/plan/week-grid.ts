@@ -47,7 +47,9 @@ import { Icon } from '../../shared/icon';
                 [style.--qd-copy]="copy(i)"
               >
                 <span class="wk__time"
-                  ><span aria-hidden="true">{{ time(i) }}</span><span class="visually-hidden">{{ spoken(i) }}, </span></span
+                  ><span class="wk__t-long" aria-hidden="true">{{ time(i) }}</span
+                  ><span class="wk__t-short" aria-hidden="true">{{ clock(i) }}</span
+                  ><span class="visually-hidden">{{ spoken(i) }}, </span></span
                 >
                 <span class="wk__what">
                   <span class="wk__course"
@@ -55,10 +57,12 @@ import { Icon } from '../../shared/icon';
                       >{{ i.dept }}&#32;</span
                     >{{ i.number }}</span
                   >
-                  <span class="wk__part">{{ i.part }}</span>
-                  @if (i.rooms.length) {
-                    <span class="wk__room"><span class="visually-hidden">in </span>{{ i.rooms.join(', ') }}</span>
-                  }
+                  <span class="wk__where"
+                    ><span class="wk__part">{{ i.part }}</span>
+                    @if (i.rooms.length) {
+                      <span class="wk__room"><span class="visually-hidden">in </span>{{ i.rooms.join(', ') }}</span>
+                    }</span
+                  >
                 </span>
                 @if (i.overlaps.length) {
                   <span class="wk__clash">
@@ -102,6 +106,11 @@ export class WeekGrid {
 
   protected time(i: WeekItem): string {
     return formatTimeRange(i.start, i.end);
+  }
+
+  /** "3:00–3:50", for blocks too narrow for am/pm (the hour labels beside the grid carry it). */
+  protected clock(i: WeekItem): string {
+    return formatTimeRange(i.start, i.end).replace(/ (am|pm)/g, '');
   }
 
   protected spoken(i: WeekItem): string {

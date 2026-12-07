@@ -93,6 +93,36 @@
 
   @if (!notFound()) {
     <div class="cp__grid">
+      <div class="cp__side">
+        <section class="qd-ticket cp__prereq" aria-labelledby="cp-prereq">
+          <h2 id="cp-prereq">Prerequisites</h2>
+          @if (course(); as c) {
+            <qd-prereq-tree [view]="prereqs()" />
+            @if (c.prerequisiteText) {
+              <p class="cp__catalog"><span>Catalog wording:</span> {{ c.prerequisiteText }}</p>
+            }
+          } @else if (catalog().status === 'loading') {
+            <span class="qd-skeleton__line" aria-hidden="true"></span>
+          } @else {
+            <p class="qd-muted">Prerequisites come from the catalog, which didn't load.</p>
+          }
+        </section>
+
+        @if (details().length) {
+          <section class="qd-ticket cp__more" aria-labelledby="cp-more">
+            <h2 id="cp-more">Good to know</h2>
+            <dl class="cp__dl">
+              @for (d of details(); track d.term) {
+                <div>
+                  <dt>{{ d.term }}</dt>
+                  <dd>{{ d.text }}</dd>
+                </div>
+              }
+            </dl>
+          </section>
+        }
+      </div>
+
       <div class="cp__main">
       <section class="qd-ticket cp__grades" aria-labelledby="cp-grades">
         <div class="cp__bar">
@@ -136,36 +166,6 @@
           }
         </section>
       }
-      </div>
-
-      <div class="cp__side">
-        <section class="qd-ticket cp__prereq" aria-labelledby="cp-prereq">
-          <h2 id="cp-prereq">Prerequisites</h2>
-          @if (course(); as c) {
-            <qd-prereq-tree [view]="prereqs()" />
-            @if (c.prerequisiteText) {
-              <p class="cp__catalog"><span>Catalog wording:</span> {{ c.prerequisiteText }}</p>
-            }
-          } @else if (catalog().status === 'loading') {
-            <span class="qd-skeleton__line" aria-hidden="true"></span>
-          } @else {
-            <p class="qd-muted">Prerequisites come from the catalog, which didn't load.</p>
-          }
-        </section>
-
-        @if (details().length) {
-          <section class="qd-ticket cp__more" aria-labelledby="cp-more">
-            <h2 id="cp-more">Good to know</h2>
-            <dl class="cp__dl">
-              @for (d of details(); track d.term) {
-                <div>
-                  <dt>{{ d.term }}</dt>
-                  <dd>{{ d.text }}</dd>
-                </div>
-              }
-            </dl>
-          </section>
-        }
       </div>
     </div>
   }

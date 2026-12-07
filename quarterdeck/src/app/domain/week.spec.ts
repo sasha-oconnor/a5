@@ -1,7 +1,7 @@
 import { type PlannedSection, asSchedulable } from './plan';
 import { findConflicts } from './schedule';
 import type { DayCode, FinalExam, Meeting } from './types';
-import { type WeekDraft, buildWeek, finalsFor, hourLabel, placeDay } from './week';
+import { type WeekDraft, type WeekLayout, buildWeek, finalsFor, gridBlockWidth, hourLabel, placeDay } from './week';
 
 function draft(code: string, start: number, end: number): WeekDraft {
   return { id: code, code, courseId: code, course: `C ${code}`, dept: 'C', number: code, part: 'Lecture A', start, end, rooms: [], colorIndex: 0 };
@@ -125,5 +125,34 @@ describe('finals list', () => {
     ];
     const finals = finalsFor(sections, findConflicts(sections.map(asSchedulable)));
     expect(finals.map((f) => f.clashes)).toEqual([['STATS 67'], ['COMPSCI 161']]);
+  });
+});
+
+describe('gridBlockWidth', () => {
+  // Three lanes on Mon and Wed, two on Fri, Tue and Thu off: the sample plan's week.
+  const day = (d: DayCode, lanes: number) => ({
+    day: d,
+    items: placeDay(Array.from({ length: lanes }, (_, k) => draft(`${d}${k}`, 900, 950))),
+  });
+  const week: WeekLayout = {
+    days: [day('M', 3), { day: 'Tu', items: [] }, day('W', 3), { day: 'Th', items: [] }, day('F', 2)],
+    start: 840,
+    end: 1140,
+    unscheduled: [],
+  };
+
+  it('matches the grid the browser lays out (measured in px at 16px per rem)', () => {
+    expect(gridBlockWidth(week, 1100 / 16) * 16).toBeCloseTo(106.5, 0); // 1280px window
+    expect(gridBlockWidth(week, 908 / 16) * 16).toBeCloseTo(82.5, 0); // 1024px window
+    expect(gridBlockWidth(week, 652 / 16) * 16).toBeCloseTo(50.5, 0); // 768px window
+  });
+
+  it('gives days off half a lane once that is wider than 4.5rem', () => {
+    const wide = gridBlockWidth(week, 200);
+    expect(wide).toBeCloseTo((200 - 3.5) / 9 - 0.375, 5);
+  });
+
+  it('is unlimited for a week with no classes', () => {
+    expect(gridBlockWidth({ days: [{ day: 'M', items: [] }], start: 480, end: 1020, unscheduled: [] }, 40)).toBe(Infinity);
   });
 });

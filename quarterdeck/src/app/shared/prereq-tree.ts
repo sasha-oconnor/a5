@@ -102,9 +102,11 @@ import { courseLink } from '../domain/slug';
       border-radius: var(--qd-radius-sm);
       background: var(--qd-paper-tint);
     }
+    .pt__course {
+      font-family: var(--qd-font-mono);
+    }
     .pt__course,
     .pt__exam {
-      font-family: var(--qd-font-mono);
       font-size: var(--qd-text-sm);
       font-weight: 600;
     }

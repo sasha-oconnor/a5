@@ -59,14 +59,14 @@ import { joinNames } from '../../shared/section-row';
       border-radius: var(--qd-radius-sm);
     }
     .fl__when {
-      font-family: var(--qd-font-mono);
       font-size: var(--qd-text-sm);
-      font-variant-numeric: tabular-nums;
     }
     .fl__pair {
       display: flex;
       flex-wrap: wrap;
       gap: 0 0.75em;
+      font-family: var(--qd-font-mono);
+      font-variant-numeric: tabular-nums;
     }
     .fl__date {
       font-weight: 600;
@@ -94,9 +94,11 @@ import { joinNames } from '../../shared/section-row';
       display: flex;
       gap: 0.35em;
       align-items: center;
-      color: var(--qd-bad);
       font-size: var(--qd-text-xs);
       font-weight: 700;
+      qd-icon {
+        color: var(--qd-bad);
+      }
       svg {
         width: 1.1em;
         height: 1.1em;

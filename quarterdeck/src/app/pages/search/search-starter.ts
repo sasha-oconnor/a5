@@ -2,20 +2,25 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { RouterLink } from '@angular/router';
 import { PlanStore } from '../../core/state/plan-store';
 import { GE_CATEGORIES } from '../../core/state/search-state';
+import { FitBadge } from '../../shared/fit-badge';
 import { Icon } from '../../shared/icon';
+import { StatusBadge } from '../../shared/status-badge';
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
-/** What the search page shows before the first search: quick starts and how it works. */
+/** What the search page shows before the first search: what the stamps mean, then quick starts. */
 @Component({
   selector: 'qd-search-starter',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, Icon],
+  imports: [RouterLink, Icon, FitBadge, StatusBadge],
   templateUrl: './search-starter.html',
   styleUrl: './search-starter.scss',
 })
 export class SearchStarter {
   private readonly store = inject(PlanStore);
+
+  /** The stamp a planned section gets, named after the open plan (Plan A before there is one). */
+  protected readonly planName = computed(() => this.store.active()?.name ?? 'Plan A');
 
   protected readonly planSummary = computed(() => {
     const plan = this.store.active();

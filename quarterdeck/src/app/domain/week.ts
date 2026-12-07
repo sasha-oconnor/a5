@@ -138,6 +138,23 @@ export function buildWeek(sections: readonly PlannedSection[]): WeekLayout {
   return { days, start, end, unscheduled };
 }
 
+/**
+ * How wide the narrowest block in the time grid would be, in rem, for a grid whose content box
+ * is `width` rem wide. Mirrors the grid's columns: a 3.5rem hour gutter, each day with classes
+ * as wide as its most side-by-side lanes (1fr each), and days off at least 4.5rem or 0.5fr.
+ * Blocks sit 6px (0.375rem) inside their lane.
+ */
+export function gridBlockWidth(week: WeekLayout, width: number): number {
+  const busy = week.days.filter((d) => d.items.length);
+  const lanes = busy.reduce((n, d) => n + Math.max(...d.items.map((i) => i.lanes)), 0);
+  if (!lanes) return Infinity;
+  const off = week.days.length - busy.length;
+  const room = width - 3.5;
+  let fr = room / (lanes + off * 0.5);
+  if (off && fr * 0.5 < 4.5) fr = (room - off * 4.5) / lanes;
+  return fr - 0.375;
+}
+
 /** 480 -> "8 am", 720 -> "12 pm", 780 -> "1 pm" */
 export function hourLabel(min: number): string {
   const h24 = Math.floor(min / 60) % 24;

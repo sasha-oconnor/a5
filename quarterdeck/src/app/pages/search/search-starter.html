@@ -1,3 +1,29 @@
+<section class="key" aria-labelledby="key-title">
+  <h2 id="key-title" class="key__title">What the stamps mean</h2>
+  <ul role="list" class="key__list">
+    <li>
+      <qd-fit-badge [kind]="'fits'" />
+      <span>No overlap with a class or final already in your plan.</span>
+    </li>
+    <li>
+      <span class="key__hatch qd-hatch"><qd-fit-badge [kind]="'conflicts'" /></span>
+      <span>Overlaps something in your plan. The row says what.</span>
+    </li>
+    <li>
+      <qd-fit-badge [kind]="'in-plan'" [planName]="planName()" />
+      <span>Already in your plan. Remove it from the same row.</span>
+    </li>
+    <li>
+      <qd-status-badge [status]="'waitlist'" />
+      <span>The class is full, but its waitlist is open.</span>
+    </li>
+    <li>
+      <qd-status-badge [status]="'full'" />
+      <span>No seats and no waitlist spots left.</span>
+    </li>
+  </ul>
+</section>
+
 <section class="starter" aria-labelledby="starter-title">
   @if (planSummary(); as p) {
     <p class="qd-ticket qd-ticket--flat starter__plan">
@@ -34,22 +60,4 @@
       </ul>
     </div>
   </div>
-
-  <ol class="steps" role="list">
-    <li class="step">
-      <span class="step__n" aria-hidden="true">1</span>
-      <h3>Search</h3>
-      <p>Pick a department, a GE category, or an instructor. Refine by open seats, days, and times.</p>
-    </li>
-    <li class="step">
-      <span class="step__n" aria-hidden="true">2</span>
-      <h3>Add sections</h3>
-      <p>Each one is checked against your plan for class-time and final-exam clashes before you add it.</p>
-    </li>
-    <li class="step">
-      <span class="step__n" aria-hidden="true">3</span>
-      <h3>Take it with you</h3>
-      <p>Download your week for Google, Apple, or Outlook Calendar, with holidays and finals included.</p>
-    </li>
-  </ol>
 </section>

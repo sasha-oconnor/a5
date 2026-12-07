@@ -102,8 +102,10 @@
   gap: var(--qd-space-6);
   align-items: start;
 
+  // Can I take it (prerequisites, restrictions) comes before how it went (grades), on
+  // phones and in reading order; on wide screens that column sits on the left.
   @include above($bp-lg) {
-    grid-template-columns: minmax(0, 1fr) 24rem;
+    grid-template-columns: 24rem minmax(0, 1fr);
   }
 }
 

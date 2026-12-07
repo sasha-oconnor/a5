@@ -78,6 +78,8 @@ describe('small formatters', () => {
   it('title-cases registrar abbreviations until the catalog title arrives', () => {
     expect(titleCase('DES&ANALYS OF ALGOR')).toBe('Des&Analys of Algor');
     expect(titleCase('CRIM/LAW & SOCIETY')).toBe('Crim/Law & Society');
+    expect(titleCase('PRE-CALCULUS II')).toBe('Pre-Calculus II');
+    expect(titleCase('MULTIVAR CALCULUS I')).toBe('Multivar Calculus I');
   });
 
   it('shows instructor names in normal case', () => {

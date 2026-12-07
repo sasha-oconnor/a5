@@ -113,6 +113,7 @@ import { TermPicker } from './term-picker';
     }
     .nav ul {
       display: flex;
+      flex-wrap: wrap;
       gap: var(--qd-space-2);
       margin: 0;
     }
@@ -145,25 +146,28 @@ import { TermPicker } from './term-picker';
     .qd-count {
       margin-left: 0.15rem;
     }
+    /* Phones: three equal tabs that may wrap, never scroll; the unit count gets its own line. */
     @media (max-width: 39.99rem) {
-      .count__word {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-      }
       .nav {
         flex: 1 1 100%;
       }
       .nav ul {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--qd-space-1);
       }
       .nav a {
+        flex-direction: column;
         justify-content: center;
-        padding-inline: 0.4rem;
+        gap: 0.15rem;
+        height: 100%;
+        padding-inline: 0.3rem;
+        line-height: 1.15;
+        text-align: center;
+        white-space: normal;
+      }
+      .qd-count {
+        margin-left: 0;
       }
     }
   `,

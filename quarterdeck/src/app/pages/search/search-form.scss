@@ -54,6 +54,11 @@
   gap: var(--qd-space-4);
   align-items: start;
 
+  // Phones: course number and level share a row, so Search stays in the first screen.
+  @include above(22rem) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
   @include above($bp-sm) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
   }
@@ -64,9 +69,7 @@
 }
 
 .req__main {
-  @include above($bp-sm) {
-    grid-column: 1 / -1;
-  }
+  grid-column: 1 / -1;
 
   @include above($bp-md) {
     grid-column: auto;
@@ -86,6 +89,8 @@
 
 // The button lines up with the inputs: an empty label row sits above it.
 .req__go {
+  grid-column: 1 / -1;
+
   .qd-btn {
     width: 100%;
     min-height: var(--qd-target);

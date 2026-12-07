@@ -185,6 +185,12 @@
   font-size: var(--qd-text-xs);
 }
 
+// Exam dates and times read like class times.
+.qd-row__final-when {
+  font-family: var(--qd-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
 .qd-row__inst {
   font-size: var(--qd-text-sm);
 }
@@ -352,6 +358,12 @@
 .qd-meter__text {
   font-family: var(--qd-font-mono);
   font-variant-numeric: tabular-nums;
+}
+
+// A fallback such as "Time to be announced" is a sentence, not data, so it is not mono.
+.qd-row__meet--none,
+.qd-meter__text--none {
+  font-family: var(--qd-font-body);
 }
 
 // ---------------------------------------------------------------------------

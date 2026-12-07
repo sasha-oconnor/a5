@@ -110,13 +110,21 @@ export function normalizeSection(s: ApiSection, termYear: string): Section {
   };
 }
 
-/** "DES&ANALYS OF ALGOR" -> "Des&Analys of Algor": used only until the catalog title arrives. */
+/**
+ * "DES&ANALYS OF ALGOR" -> "Des&Analys of Algor", "PRE-CALCULUS II" -> "Pre-Calculus II": used
+ * only until the catalog title arrives. Roman numerals stay capitals.
+ */
 export function titleCase(abbrev: string): string {
   const small = new Set(['OF', 'AND', 'IN', 'TO', 'FOR', 'THE', 'A', 'ON', 'AT', 'BY']);
+  const roman = /^(i{1,3}|iv|vi{0,3}|ix|x)$/i;
   return abbrev
     .toLowerCase()
-    .split(/(\s+|&|\/)/)
-    .map((w, i) => (i > 0 && small.has(w.toUpperCase()) ? w : w.charAt(0).toUpperCase() + w.slice(1)))
+    .split(/(\s+|&|\/|-)/)
+    .map((w, i) => {
+      if (roman.test(w)) return w.toUpperCase();
+      if (i > 0 && small.has(w.toUpperCase())) return w;
+      return w.charAt(0).toUpperCase() + w.slice(1);
+    })
     .join('');
 }
 
