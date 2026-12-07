@@ -158,12 +158,16 @@
   white-space: nowrap;
 }
 
-// Phones: the seat bar, count, and waitlist on one line.
+// Phones: the seat bar, count, and waitlist on one line when they fit.
 .qd-row__seats .qd-meter {
-  grid-auto-flow: column;
-  justify-content: start;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  column-gap: var(--qd-space-3);
+  gap: var(--qd-space-1) var(--qd-space-3);
+}
+
+.qd-meter__text {
+  white-space: nowrap;
 }
 
 .qd-row__seats .qd-meter__bar {
@@ -251,7 +255,7 @@
   }
 
   .qd-row__seats .qd-meter {
-    grid-auto-flow: row;
+    display: grid;
   }
 
   .qd-row__seats .qd-meter__bar {

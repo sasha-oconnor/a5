@@ -15,7 +15,7 @@
         @for (p of picks; track p.label) {
           <li>
             <a class="pick" routerLink="/" [queryParams]="p.params">
-              <span class="pick__code">{{ p.label }}</span><span class="pick__hint">{{ p.hint }}</span>
+              <span class="pick__code">{{ p.label }}</span><span class="visually-hidden">, </span><span class="pick__hint">{{ p.hint }}</span>
             </a>
           </li>
         }
@@ -27,7 +27,7 @@
         @for (p of gePicks; track p.label) {
           <li>
             <a class="pick" routerLink="/" [queryParams]="p.params">
-              <span class="pick__code">{{ p.label }}</span><span class="pick__hint">{{ p.hint }}</span>
+              <span class="pick__code">{{ p.label }}</span><span class="visually-hidden">, </span><span class="pick__hint">{{ p.hint }}</span>
             </a>
           </li>
         }

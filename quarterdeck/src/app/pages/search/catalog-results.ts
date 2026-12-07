@@ -68,8 +68,8 @@ function geShortName(ge: string): string {
               <li class="qd-ticket qd-course cat" [class.cat--off]="!offered(c)" [attr.data-i]="$index">
                 <h3 class="qd-course__title">
                   <a [routerLink]="link(c)">
-                    <span class="qd-course__code">{{ c.department }} {{ c.courseNumber }}</span>
-                    <span class="qd-course__name">{{ c.title }}</span>
+                    <span class="qd-course__code">{{ c.department }} {{ c.courseNumber }}</span
+                    ><span class="visually-hidden">: </span><span class="qd-course__name">{{ c.title.trim() }}</span>
                   </a>
                 </h3>
                 <p class="qd-course__meta">

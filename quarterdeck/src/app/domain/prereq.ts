@@ -2,7 +2,17 @@ import type { ApiCourseRef, ApiPrereqNode } from '../core/api/anteater.types';
 
 export type PrereqView =
   | { kind: 'group'; op: 'all' | 'one' | 'none'; items: PrereqView[] }
-  | { kind: 'course'; dept: string; number: string; label: string; coreq: boolean; minGrade?: string; known: boolean }
+  | {
+      kind: 'course';
+      dept: string;
+      number: string;
+      label: string;
+      coreq: boolean;
+      minGrade?: string;
+      /** true when the catalog knows this course (so a link to it works) */
+      known: boolean;
+      title?: string;
+    }
   | { kind: 'exam'; label: string; minScore?: string }
   | { kind: 'other'; label: string };
 
@@ -36,6 +46,7 @@ function leaf(node: Record<string, unknown>, refs: readonly ApiCourseRef[]): Pre
       const dept = m ? m[1] : id;
       const number = m ? m[2] : '';
       const minGrade = typeof node['minGrade'] === 'string' && node['minGrade'] !== 'D-' ? node['minGrade'] : undefined;
+      const ref = refs.find((r) => r.department === dept && r.courseNumber === number);
       return {
         kind: 'course',
         dept,
@@ -43,7 +54,8 @@ function leaf(node: Record<string, unknown>, refs: readonly ApiCourseRef[]): Pre
         label: `${dept} ${number}`.trim(),
         coreq: node['coreq'] === true,
         minGrade,
-        known: refs.some((r) => r.department === dept && r.courseNumber === number),
+        known: !!ref,
+        ...(ref?.title ? { title: ref.title.trim() } : {}),
       };
     }
     case 'exam':

@@ -24,8 +24,8 @@ import { Timetable } from './timetable';
     <header class="qd-course__head">
       <h3 class="qd-course__title">
         <a [routerLink]="link()">
-          <span class="qd-course__code">{{ offering().dept }} {{ offering().number }}</span>
-          <span class="qd-course__name">{{ offering().title }}</span>
+          <span class="qd-course__code">{{ offering().dept }} {{ offering().number }}</span
+          ><span class="visually-hidden">: </span><span class="qd-course__name">{{ offering().title }}</span>
         </a>
       </h3>
       <p class="qd-course__meta">

@@ -37,6 +37,8 @@ const ICONS = {
   print: ['M7 9V4h10v5', 'M7 17H4V9h16v8h-3', 'M7 13.5h10V20H7z'],
   undo: ['M9 14L4 9l5-5', 'M4 9h10a6 6 0 0 1 0 12h-3'],
   stack: ['M12 3l9 5-9 5-9-5z', 'M3 13l9 5 9-5'],
+  bars: ['M3.5 20h17', 'M7 16.5V11', 'M12 16.5V5.5', 'M17 16.5V13'],
+  table: ['M4 5h16v14H4z', 'M4 10h16', 'M4 14.5h16', 'M10 5v14'],
 } satisfies Record<string, string[]>;
 
 export type IconName = keyof typeof ICONS;

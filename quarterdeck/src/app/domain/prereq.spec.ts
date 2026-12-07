@@ -14,7 +14,14 @@ describe('toPrereqView', () => {
 
     const [ics46, , , either] = view.items;
     // "D-" is the default passing grade, so only real minimums are shown.
-    expect(ics46).toMatchObject({ kind: 'course', dept: 'I&C SCI', number: '46', minGrade: 'C', known: true });
+    expect(ics46).toMatchObject({
+      kind: 'course',
+      dept: 'I&C SCI',
+      number: '46',
+      minGrade: 'C',
+      known: true,
+      title: 'Data Structure Implementation and Analysis',
+    });
     expect(view.items[1]).toMatchObject({ kind: 'course', number: '6B', minGrade: undefined });
 
     expect(either.kind).toBe('group');

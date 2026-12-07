@@ -1,0 +1,172 @@
+<div class="qd-wrap cp">
+  <header class="qd-page-head cp__head">
+    @if (backParams(); as params) {
+      <a class="cp__back" routerLink="/" [queryParams]="params"><qd-icon name="arrowLeft" />Back to search results</a>
+    } @else {
+      <a class="cp__back" routerLink="/"><qd-icon name="arrowLeft" />Find classes</a>
+    }
+
+    <h1 tabindex="-1">
+      <span class="cp__code">{{ code() }}</span>
+      @if (fullTitle()) {
+        <span class="visually-hidden">: </span><span class="cp__title">{{ fullTitle() }}</span>
+      }
+    </h1>
+
+    @switch (catalog().status) {
+      @case ('ready') {
+        <div class="cp__facts">
+          @for (f of facts(); track f; let last = $last) {
+            <span>{{ f }}</span>
+            @if (!last) {
+              <span aria-hidden="true">·</span>
+            }
+          }
+          @if (offered() === true) {
+            <span class="qd-stamp qd-stamp--ok"><qd-icon name="check" />Offered {{ term.label() }}</span>
+          } @else if (offered() === false) {
+            <span class="qd-stamp qd-stamp--plain">Not offered {{ term.label() }}</span>
+          }
+        </div>
+        @if (geText()) {
+          <p class="cp__ge">Counts toward {{ geText() }}.</p>
+        }
+        @if (course()?.description; as d) {
+          <p class="qd-lede cp__desc">{{ d }}</p>
+        }
+      }
+      @case ('loading') {
+        <div class="cp__skeleton" aria-hidden="true">
+          <span class="qd-skeleton__line" style="width: 16rem"></span>
+          <span class="qd-skeleton__line" style="width: min(36rem, 90%)"></span>
+          <span class="qd-skeleton__line" style="width: min(30rem, 80%)"></span>
+        </div>
+      }
+      @case ('error') {
+        @if (notFound()) {
+          <div class="qd-ticket qd-ticket--flat cp__missing" role="alert">
+            <p>
+              <strong>{{ code() }} isn't in the UCI catalog.</strong> Check the course number, or look it up by department.
+            </p>
+            <a class="qd-btn" routerLink="/" [queryParams]="{ dept: deptCode() }"><qd-icon name="search" />Browse {{ deptCode() }}</a>
+          </div>
+        } @else {
+          <qd-async-state status="error" [error]="catalog().error" what="the catalog entry" (retry)="retryCatalog()" />
+        }
+      }
+    }
+  </header>
+
+  <section class="qd-ticket qd-course cp__sections" aria-labelledby="cp-sections">
+    <div class="cp__bar">
+      <h2 id="cp-sections">Sections in {{ term.label() }}</h2>
+      <qd-attribution />
+    </div>
+    <div class="qd-perf" aria-hidden="true"></div>
+    @switch (sections().status) {
+      @case ('ready') {
+        @if (offerings().length) {
+          @for (o of offerings(); track o.shortTitle) {
+            @if (offerings().length > 1) {
+              <h3 class="cp__topic">{{ o.title }}</h3>
+            }
+            @if (o.comment) {
+              <p class="cp__comment">{{ o.comment }}</p>
+            }
+            <qd-timetable [offering]="o" [sections]="o.sections" />
+          }
+        } @else {
+          <p class="cp__none">
+            Not offered in {{ term.label() }}.
+            @if (lastOffered(); as last) {
+              Most recently offered {{ last }}.
+            }
+            Pick another term at the top of the page to check it.
+          </p>
+        }
+      }
+      @default {
+        <qd-async-state [status]="sections().status" [error]="sections().error" what="this term's sections" (retry)="retrySections()" />
+      }
+    }
+  </section>
+
+  @if (!notFound()) {
+    <div class="cp__grid">
+      <div class="cp__main">
+      <section class="qd-ticket cp__grades" aria-labelledby="cp-grades">
+        <div class="cp__bar">
+          <h2 id="cp-grades">Grades</h2>
+          <qd-attribution />
+        </div>
+        <p class="cp__sub">Every quarter on record. Pick an instructor to compare them with the course as a whole.</p>
+        @switch (grades().status) {
+          @case ('ready') {
+            <qd-grade-panel
+              [rows]="grades().value?.rows ?? []"
+              [course]="grades().value?.course ?? null"
+              [teaching]="teaching()"
+              [termLabel]="term.label()"
+            />
+          }
+          @default {
+            <qd-async-state [status]="grades().status" [error]="grades().error" what="grades" (retry)="retryGrades()" />
+          }
+        }
+      </section>
+
+      @if (dependencies().length) {
+        <section class="qd-ticket cp__next" aria-labelledby="cp-next">
+          <h2 id="cp-next">Courses that need this one</h2>
+          <p class="cp__sub">{{ dependencies().length }} {{ dependencies().length === 1 ? 'course lists' : 'courses list' }} {{ code() }} as a prerequisite.</p>
+          <ul role="list" id="cp-next-list" class="cp__links">
+            @for (d of shownDependencies(); track d.id) {
+              <li>
+                <a [routerLink]="link(d.department, d.courseNumber)">
+                  <span class="cp__link-code">{{ d.department }} {{ d.courseNumber }}</span
+                  ><span class="visually-hidden">: </span><span class="cp__link-title">{{ d.title.trim() }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+          @if (dependencies().length > depLimit) {
+            <button type="button" class="qd-link-btn" aria-controls="cp-next-list" [attr.aria-expanded]="allDeps()" (click)="allDeps.set(!allDeps())">
+              <qd-icon [name]="allDeps() ? 'minus' : 'plus'" />{{ allDeps() ? 'Show fewer' : 'Show all ' + dependencies().length }}
+            </button>
+          }
+        </section>
+      }
+      </div>
+
+      <div class="cp__side">
+        <section class="qd-ticket cp__prereq" aria-labelledby="cp-prereq">
+          <h2 id="cp-prereq">Prerequisites</h2>
+          @if (course(); as c) {
+            <qd-prereq-tree [view]="prereqs()" />
+            @if (c.prerequisiteText) {
+              <p class="cp__catalog"><span>Catalog wording:</span> {{ c.prerequisiteText }}</p>
+            }
+          } @else if (catalog().status === 'loading') {
+            <span class="qd-skeleton__line" aria-hidden="true"></span>
+          } @else {
+            <p class="qd-muted">Prerequisites come from the catalog, which didn't load.</p>
+          }
+        </section>
+
+        @if (details().length) {
+          <section class="qd-ticket cp__more" aria-labelledby="cp-more">
+            <h2 id="cp-more">Good to know</h2>
+            <dl class="cp__dl">
+              @for (d of details(); track d.term) {
+                <div>
+                  <dt>{{ d.term }}</dt>
+                  <dd>{{ d.text }}</dd>
+                </div>
+              }
+            </dl>
+          </section>
+        }
+      </div>
+    </div>
+  }
+</div>

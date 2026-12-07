@@ -1,5 +1,6 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import type { Params } from '@angular/router';
 import { BehaviorSubject, catchError, map, of, startWith, switchMap } from 'rxjs';
 import type { DayCode, Section } from '../../domain/types';
 import { AnteaterApi } from '../api/anteater-api';
@@ -123,6 +124,9 @@ export class SearchState {
 
   /** The mode picked last, used when the page opens without a search in the URL. */
   readonly lastMode = signal<SearchMode>('dept');
+
+  /** Query params of the last search, so a course page can link back to the results. */
+  readonly lastSearch = signal<Params | null>(null);
 
   private readonly loadDepartments = new BehaviorSubject<void>(undefined);
 

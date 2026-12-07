@@ -172,6 +172,13 @@ export class SearchPage {
       });
     });
 
+    // Remember this search so course pages can link back to it.
+    effect(() => {
+      const s = this.scope();
+      const key = this.term.key();
+      untracked(() => this.search.lastSearch.set(s ? scopeToParams(s, key) : null));
+    });
+
     // Say what the search found, and again when refiners change the count.
     effect(() => {
       const st = this.browse();
@@ -230,7 +237,7 @@ export class SearchPage {
     for (let i = 0; i < ids.length; i += TITLE_BATCH) chunks.push(ids.slice(i, i + TITLE_BATCH));
     // Titles are a nicety: if the catalog is down, results still show with registrar abbreviations.
     return forkJoin(chunks.map((c) => this.api.coursesBatch(c).pipe(catchError(() => of([]))))).pipe(
-      map((lists) => new Map(lists.flat().map((c) => [c.id, c.title]))),
+      map((lists) => new Map(lists.flat().map((c) => [c.id, c.title.trim()]))),
     );
   }
 }
