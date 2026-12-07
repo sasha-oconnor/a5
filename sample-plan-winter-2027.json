@@ -1,0 +1,250 @@
+{
+  "app": "quarterdeck",
+  "version": 1,
+  "exportedAt": "2026-12-07T06:27:29.406Z",
+  "plan": {
+    "schema": 1,
+    "id": "7b548ba4-5e8a-43de-a115-c699df869ce5",
+    "name": "Plan A",
+    "termKey": "2027-Winter",
+    "term": {
+      "year": "2027",
+      "quarter": "Winter"
+    },
+    "sections": [
+      {
+        "code": "34220",
+        "type": "Lec",
+        "num": "A",
+        "units": "4",
+        "instructors": [
+          "DILLENCOURT, M."
+        ],
+        "meetings": [
+          {
+            "tba": false,
+            "days": [
+              "M",
+              "W",
+              "F"
+            ],
+            "start": 900,
+            "end": 950,
+            "rooms": [
+              "SSPA 1100"
+            ]
+          }
+        ],
+        "final": {
+          "kind": "scheduled",
+          "date": "2027-03-15",
+          "start": 960,
+          "end": 1080,
+          "rooms": [
+            "SSPA 1100"
+          ]
+        },
+        "status": "waitlist",
+        "cancelled": false,
+        "max": 165,
+        "enrolled": 165,
+        "waitlist": 10,
+        "waitlistCap": 25,
+        "restrictions": "A",
+        "comment": "",
+        "updatedAt": "2026-12-07T06:20:59.819Z",
+        "courseId": "COMPSCI161",
+        "dept": "COMPSCI",
+        "number": "161",
+        "title": "Design and Analysis of Algorithms",
+        "shortTitle": "DES&ANALYS OF ALGOR",
+        "colorIndex": 0,
+        "addedAt": 1796624839772,
+        "missing": false
+      },
+      {
+        "code": "34221",
+        "type": "Dis",
+        "num": "A1",
+        "units": "0",
+        "instructors": [
+          "DILLENCOURT, M."
+        ],
+        "meetings": [
+          {
+            "tba": false,
+            "days": [
+              "M",
+              "W"
+            ],
+            "start": 1020,
+            "end": 1070,
+            "rooms": [
+              "SSPA 1100"
+            ]
+          }
+        ],
+        "final": {
+          "kind": "none"
+        },
+        "status": "waitlist",
+        "cancelled": false,
+        "max": 165,
+        "enrolled": 165,
+        "waitlist": 10,
+        "waitlistCap": 25,
+        "restrictions": "A",
+        "comment": "",
+        "updatedAt": "2026-12-07T06:20:59.819Z",
+        "courseId": "COMPSCI161",
+        "dept": "COMPSCI",
+        "number": "161",
+        "title": "Design and Analysis of Algorithms",
+        "shortTitle": "DES&ANALYS OF ALGOR",
+        "colorIndex": 0,
+        "addedAt": 1796624840417,
+        "missing": false
+      },
+      {
+        "code": "44320",
+        "type": "Lec",
+        "num": "C",
+        "units": "4",
+        "instructors": [
+          "STAFF"
+        ],
+        "meetings": [
+          {
+            "tba": false,
+            "days": [
+              "M",
+              "W",
+              "F"
+            ],
+            "start": 900,
+            "end": 950,
+            "rooms": [
+              "PCB 1100"
+            ]
+          }
+        ],
+        "final": {
+          "kind": "scheduled",
+          "date": "2027-03-15",
+          "start": 960,
+          "end": 1080,
+          "rooms": [
+            "PCB 1100"
+          ]
+        },
+        "status": "open",
+        "cancelled": false,
+        "max": 195,
+        "enrolled": 61,
+        "waitlist": 0,
+        "waitlistCap": 194,
+        "restrictions": "A and N",
+        "comment": "",
+        "updatedAt": "2026-12-07T06:21:10.158Z",
+        "courseId": "MATH2D",
+        "dept": "MATH",
+        "number": "2D",
+        "title": "Multivariable Calculus I",
+        "shortTitle": "MULTIVAR CALCULUS I",
+        "colorIndex": 1,
+        "addedAt": 1796624841284,
+        "missing": false
+      },
+      {
+        "code": "35550",
+        "type": "Lec",
+        "num": "A",
+        "units": "4",
+        "instructors": [
+          "MEENAKSHISUNDA, G."
+        ],
+        "meetings": [
+          {
+            "tba": false,
+            "days": [
+              "M",
+              "W"
+            ],
+            "start": 840,
+            "end": 920,
+            "rooms": [
+              "ICS 180"
+            ]
+          }
+        ],
+        "final": {
+          "kind": "scheduled",
+          "date": "2027-03-19",
+          "start": 810,
+          "end": 930,
+          "rooms": [
+            "ICS 180"
+          ]
+        },
+        "status": "open",
+        "cancelled": false,
+        "max": 30,
+        "enrolled": 19,
+        "waitlist": 0,
+        "waitlistCap": 5,
+        "restrictions": "A and L",
+        "comment": "",
+        "updatedAt": "2026-12-07T06:21:05.836Z",
+        "courseId": "I&CSCI6N",
+        "dept": "I&C SCI",
+        "number": "6N",
+        "title": "Computational Linear Algebra",
+        "shortTitle": "COMP LINEAR ALGEBRA",
+        "colorIndex": 2,
+        "addedAt": 1796624842177,
+        "missing": false
+      },
+      {
+        "code": "44000",
+        "type": "Lec",
+        "num": "A",
+        "units": "4",
+        "instructors": [
+          "LEHMAN, R."
+        ],
+        "meetings": [
+          {
+            "tba": true,
+            "days": [],
+            "start": 0,
+            "end": 0,
+            "rooms": []
+          }
+        ],
+        "final": {
+          "kind": "tba"
+        },
+        "status": "open",
+        "cancelled": false,
+        "max": 558,
+        "enrolled": 376,
+        "waitlist": 0,
+        "waitlistCap": 553,
+        "restrictions": "",
+        "comment": "",
+        "updatedAt": "2026-12-07T06:21:10.158Z",
+        "courseId": "MATH1B",
+        "dept": "MATH",
+        "number": "1B",
+        "title": "Pre-Calculus II",
+        "shortTitle": "PRE-CALCULUS II",
+        "colorIndex": 3,
+        "addedAt": 1796624842932,
+        "missing": false
+      }
+    ],
+    "createdAt": 1796624839764,
+    "updatedAt": 1796624846150,
+    "seatsCheckedAt": 1796624846150
+  }
+}
