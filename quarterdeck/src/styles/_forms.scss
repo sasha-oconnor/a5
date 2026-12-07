@@ -1,0 +1,170 @@
+@use 'tokens' as *;
+
+// Form fields read like a registrar's request form: bold labels, boxed entries, 2px ink rules.
+.qd-field {
+  display: grid;
+  gap: var(--qd-space-1);
+  min-width: 0;
+}
+
+.qd-label {
+  font-family: var(--qd-font-display);
+  font-size: var(--qd-text-sm);
+  font-weight: 680;
+  letter-spacing: 0.005em;
+}
+
+.qd-hint {
+  font-size: var(--qd-text-xs);
+  color: var(--qd-ink-soft);
+}
+
+.qd-error {
+  display: flex;
+  gap: var(--qd-space-2);
+  align-items: flex-start;
+  color: var(--qd-bad);
+  font-size: var(--qd-text-sm);
+  font-weight: 650;
+
+  svg {
+    width: 1.15em;
+    height: 1.15em;
+    flex: none;
+    margin-top: 0.15em;
+  }
+}
+
+.qd-input,
+.qd-select {
+  width: 100%;
+  min-height: var(--qd-target);
+  padding: 0.5rem 0.75rem;
+  border: var(--qd-rule) solid var(--qd-ink);
+  border-radius: var(--qd-radius-sm);
+  background-color: var(--qd-paper);
+  color: var(--qd-ink);
+  font: inherit;
+  font-size: var(--qd-text-md);
+  line-height: 1.3;
+
+  &::placeholder {
+    color: #5c6678; // 5.8:1 on white
+    opacity: 1;
+  }
+
+  &:hover {
+    background-color: var(--qd-paper-tint);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--qd-bad);
+    box-shadow: inset 0 0 0 1px var(--qd-bad);
+  }
+
+  &:disabled {
+    border-style: dashed;
+    color: var(--qd-ink-soft);
+    cursor: not-allowed;
+  }
+}
+
+.qd-select {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316181d' stroke-width='2.5' stroke-linecap='square'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  background-size: 1.1rem;
+  cursor: pointer;
+}
+
+.qd-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+
+  > legend {
+    padding: 0;
+    margin-bottom: var(--qd-space-2);
+  }
+}
+
+.qd-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--qd-space-2);
+  min-height: 2.25rem;
+  cursor: pointer;
+  font-size: var(--qd-text-sm);
+
+  input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    accent-color: var(--qd-blue);
+    cursor: pointer;
+  }
+
+  @media (pointer: coarse) {
+    min-height: var(--qd-target);
+  }
+}
+
+// Segmented control built from native radio buttons (keyboard behavior comes for free).
+.qd-segmented {
+  display: inline-flex;
+  border: var(--qd-rule) solid var(--qd-ink);
+  border-radius: var(--qd-radius-sm);
+  background: var(--qd-paper);
+  overflow: hidden;
+
+  label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--qd-space-2);
+    min-height: 2.25rem;
+    padding: 0.3rem 0.85rem;
+    font-family: var(--qd-font-display);
+    font-size: var(--qd-text-xs);
+    font-weight: 650;
+    cursor: pointer;
+
+    & + label {
+      border-left: var(--qd-rule) solid var(--qd-ink);
+    }
+
+    svg {
+      width: 1.1em;
+      height: 1.1em;
+    }
+
+    @media (pointer: coarse) {
+      min-height: var(--qd-target);
+    }
+  }
+
+  input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  label:has(input:checked) {
+    background: var(--qd-ink);
+    color: var(--qd-paper);
+  }
+
+  label:has(input:focus-visible) {
+    outline: 3px solid var(--qd-blue);
+    outline-offset: -5px;
+  }
+
+  label:has(input:checked:focus-visible) {
+    outline-color: var(--qd-gold);
+  }
+}

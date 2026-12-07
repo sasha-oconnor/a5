@@ -1,0 +1,296 @@
+@use 'tokens' as *;
+
+// ---------------------------------------------------------------------------
+// Ticket: white stock, 2px ink rule, and its carbon copy peeking out below-right.
+// --qd-copy sets the copy color (a course's color in a plan, canary by default).
+// ---------------------------------------------------------------------------
+.qd-ticket {
+  --qd-pad: var(--qd-space-4);
+  position: relative;
+  background: var(--qd-paper);
+  border: var(--qd-rule) solid var(--qd-ink);
+  border-radius: var(--qd-radius);
+  padding: var(--qd-pad);
+  box-shadow:
+    var(--qd-copy-offset) var(--qd-copy-offset) 0 0 var(--qd-copy, var(--qd-copy-0)),
+    var(--qd-copy-offset) var(--qd-copy-offset) 0 var(--qd-rule) var(--qd-ink);
+
+  @include above($bp-sm) {
+    --qd-pad: var(--qd-space-5);
+  }
+}
+
+.qd-ticket--flat {
+  box-shadow: none;
+}
+
+.qd-ticket--tint {
+  background: var(--qd-paper-tint);
+}
+
+// Perforation: a dashed tear line with punched notches where it meets the ticket edge.
+.qd-perf {
+  position: relative;
+  height: var(--qd-rule);
+  margin: var(--qd-space-4) calc(-1 * var(--qd-pad, var(--qd-space-4)));
+  background: repeating-linear-gradient(90deg, var(--qd-ink) 0 7px, transparent 7px 12px);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--qd-ground);
+    border: var(--qd-rule) solid var(--qd-ink);
+    transform: translateY(-50%);
+  }
+
+  &::before {
+    left: -10px;
+    clip-path: inset(0 0 0 50%);
+  }
+
+  &::after {
+    right: -10px;
+    clip-path: inset(0 50% 0 0);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Rubber stamps for status. Text is always present; color is a second cue.
+// ---------------------------------------------------------------------------
+.qd-stamp {
+  --qd-stamp: var(--qd-info);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.18em 0.5em 0.14em;
+  border: var(--qd-rule) solid var(--qd-stamp);
+  border-radius: 3px;
+  color: var(--qd-stamp);
+  background: color-mix(in srgb, var(--qd-stamp) 7%, var(--qd-paper));
+  font-family: var(--qd-font-display);
+  font-size: var(--qd-text-xs);
+  font-weight: 720;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: rotate(-1.5deg);
+
+  svg {
+    width: 1em;
+    height: 1em;
+    flex: none;
+  }
+}
+
+.qd-stamp--ok {
+  --qd-stamp: var(--qd-ok);
+}
+
+.qd-stamp--warn {
+  --qd-stamp: var(--qd-warn);
+}
+
+.qd-stamp--bad {
+  --qd-stamp: var(--qd-bad);
+}
+
+.qd-stamp--plain {
+  transform: none;
+}
+
+// Conflict hatch: a non-color cue layered on anything that conflicts.
+.qd-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--qd-bad) 22%, transparent) 0 3px,
+    transparent 3px 9px
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Buttons: each sits on its own copy and presses down onto it.
+// ---------------------------------------------------------------------------
+.qd-btn {
+  --qd-btn-bg: var(--qd-paper);
+  --qd-btn-fg: var(--qd-ink);
+  --qd-btn-copy: var(--qd-ground-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--qd-space-2);
+  min-height: 2.5rem;
+  padding: 0.4rem 1rem;
+  border: var(--qd-rule) solid var(--qd-ink);
+  border-radius: var(--qd-radius-sm);
+  background: var(--qd-btn-bg);
+  color: var(--qd-btn-fg);
+  font-family: var(--qd-font-display);
+  font-size: var(--qd-text-sm);
+  font-weight: 650;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow:
+    var(--qd-btn-offset) var(--qd-btn-offset) 0 0 var(--qd-btn-copy),
+    var(--qd-btn-offset) var(--qd-btn-offset) 0 var(--qd-rule) var(--qd-ink);
+  transition:
+    transform var(--qd-fast) var(--qd-ease-out),
+    box-shadow var(--qd-fast) var(--qd-ease-out),
+    background-color var(--qd-fast) linear;
+
+  svg {
+    width: 1.15em;
+    height: 1.15em;
+    flex: none;
+  }
+
+  &:hover {
+    --qd-btn-bg: var(--qd-paper-tint);
+    color: var(--qd-btn-fg);
+  }
+
+  &:active:not(:disabled, [aria-disabled='true']) {
+    transform: translate(var(--qd-btn-offset), var(--qd-btn-offset));
+    box-shadow:
+      0 0 0 0 var(--qd-btn-copy),
+      0 0 0 0 var(--qd-ink);
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    cursor: not-allowed;
+    color: var(--qd-ink-soft);
+    border-style: dashed;
+    box-shadow: none;
+  }
+
+  @media (pointer: coarse) {
+    min-height: var(--qd-target);
+  }
+}
+
+.qd-btn--primary {
+  --qd-btn-bg: var(--qd-gold);
+  --qd-btn-copy: var(--qd-blue);
+
+  &:hover {
+    --qd-btn-bg: #ffd83d;
+  }
+}
+
+.qd-btn--blue {
+  --qd-btn-bg: var(--qd-blue);
+  --qd-btn-fg: #fff;
+  --qd-btn-copy: var(--qd-gold);
+
+  &:hover {
+    --qd-btn-bg: var(--qd-blue-deep);
+    color: #fff;
+  }
+}
+
+.qd-btn--danger {
+  --qd-btn-fg: var(--qd-bad);
+}
+
+.qd-btn--sm {
+  min-height: 2.25rem;
+  padding: 0.3rem 0.7rem;
+  font-size: var(--qd-text-xs);
+}
+
+.qd-btn--icon {
+  padding-inline: 0.55rem;
+}
+
+// Quiet actions: underlined text, no ticket.
+.qd-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--qd-space-1);
+  min-height: 2rem;
+  padding: 0.25rem 0.1rem;
+  border: 0;
+  background: none;
+  color: var(--qd-blue);
+  font: inherit;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--qd-blue-deep);
+    text-decoration-thickness: 2px;
+  }
+
+  svg {
+    width: 1.1em;
+    height: 1.1em;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Toggle chips (aria-pressed). Pressed = canary copy fill + check mark.
+// ---------------------------------------------------------------------------
+.qd-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 2.25rem;
+  padding: 0.3rem 0.75rem;
+  border: var(--qd-rule) solid var(--qd-ink);
+  border-radius: var(--qd-radius-sm);
+  background: var(--qd-paper);
+  color: var(--qd-ink);
+  font-family: var(--qd-font-display);
+  font-size: var(--qd-text-xs);
+  font-weight: 620;
+  cursor: pointer;
+  transition: background-color var(--qd-fast) linear;
+
+  .qd-chip__check {
+    display: none;
+    width: 1em;
+    height: 1em;
+  }
+
+  &:hover {
+    background: var(--qd-paper-tint);
+  }
+
+  &[aria-pressed='true'] {
+    background: var(--qd-copy-0);
+
+    .qd-chip__check {
+      display: block;
+    }
+  }
+
+  @media (pointer: coarse) {
+    min-height: var(--qd-target);
+  }
+}
+
+// Small inline count badge (e.g. units in the nav)
+.qd-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.6em;
+  padding: 0 0.35em;
+  border-radius: 999px;
+  background: var(--qd-ink);
+  color: var(--qd-paper);
+  font-family: var(--qd-font-mono);
+  font-size: 0.8125em;
+  font-weight: 600;
+  line-height: 1.6;
+}

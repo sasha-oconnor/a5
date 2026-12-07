@@ -1,0 +1,94 @@
+// Quarterdeck design tokens.
+// World: registrar paperwork. White ticket stock with 2px ink rules sits on a cool desk blotter;
+// the colored sheet peeking out under each ticket is its carbon copy. UC Irvine blue is the
+// registrar's stamp ink, UC Irvine gold is the canary copy. Gold is a fill under ink text only.
+
+// Breakpoints (structural layout changes only; type uses a fixed rem scale).
+$bp-sm: 40rem; // 640px: two-column forms
+$bp-md: 56rem; // 896px: sidebar layouts, week grid
+$bp-lg: 75rem; // 1200px: roomy desktop
+
+@mixin above($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+@mixin below($bp) {
+  @media (max-width: ($bp - 0.0625rem)) {
+    @content;
+  }
+}
+
+:root {
+  color-scheme: light;
+
+  // Ink and paper
+  --qd-ink: #16181d;
+  --qd-ink-soft: #3a4456; // secondary text; 8:1 on the blotter, 10:1 on paper
+  --qd-paper: #ffffff; // ticket stock
+  --qd-paper-tint: #f6f8fb; // a second, cooler paper for table bands and wells
+  --qd-ground: #e8edf4; // the desk blotter behind every ticket
+  --qd-ground-deep: #d5deea;
+
+  // UC Irvine brand (2024 palette, brand.uci.edu)
+  --qd-blue: #255799; // 7.2:1 on white, works as text
+  --qd-blue-deep: #1a3f73;
+  --qd-blue-wash: #e3ecf8;
+  --qd-gold: #fecc07; // fill only, always under ink text (12:1)
+
+  // Carbonless-form copy colors: one per course in a plan. Light enough for ink text (>12:1).
+  --qd-copy-0: #fff0a3; // canary
+  --qd-copy-1: #ffd5de; // pink
+  --qd-copy-2: #ccefd6; // green
+  --qd-copy-3: #d3e3fb; // blue
+  --qd-copy-4: #fbd9ad; // goldenrod
+  --qd-copy-5: #e4daf8; // lavender
+  --qd-copy-6: #c9eef0; // aqua
+  --qd-copy-7: #e6e7ea; // file gray
+
+  // Stamp inks (status). Each is 6.5:1 or better on white and on its own 8% wash.
+  --qd-ok: #16663a; // open seats, fits
+  --qd-warn: #8a4a00; // waitlist, near full
+  --qd-bad: #a32019; // full, conflict, error
+  --qd-info: var(--qd-blue);
+
+  // Type
+  --qd-font-display: 'Bricolage Grotesque Variable', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  --qd-font-body: 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --qd-font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, monospace;
+
+  --qd-text-xs: 0.875rem; // 14px floor for any reading text
+  --qd-text-sm: 0.9375rem; // 15px
+  --qd-text-md: 1.0625rem; // 17px body
+  --qd-text-lg: 1.25rem; // 20px
+  --qd-text-xl: 1.5rem; // 24px
+  --qd-text-2xl: 1.875rem; // 30px
+  --qd-text-3xl: 2.5rem; // 40px
+
+  // Space (4px base)
+  --qd-space-1: 0.25rem;
+  --qd-space-2: 0.5rem;
+  --qd-space-3: 0.75rem;
+  --qd-space-4: 1rem;
+  --qd-space-5: 1.5rem;
+  --qd-space-6: 2rem;
+  --qd-space-7: 3rem;
+  --qd-space-8: 4rem;
+
+  // Rules, corners, copies
+  --qd-rule: 2px;
+  --qd-radius: 6px;
+  --qd-radius-sm: 4px;
+  --qd-copy-offset: 5px; // how far the carbon copy peeks out under a ticket
+  --qd-btn-offset: 3px;
+
+  // Motion: short, ease-out, state only
+  --qd-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --qd-fast: 120ms;
+  --qd-medium: 200ms;
+
+  --qd-measure: 68ch;
+  --qd-page-max: 76rem;
+  --qd-target: 2.75rem; // 44px touch target
+}

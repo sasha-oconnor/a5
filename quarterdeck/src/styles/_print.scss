@@ -1,0 +1,29 @@
+// Printing the plan gives a clean paper schedule: ink on white, no chrome or controls.
+@media print {
+  :root {
+    --qd-ground: #fff;
+  }
+
+  body {
+    background: #fff;
+    font-size: 11pt;
+  }
+
+  .qd-no-print,
+  qd-site-header nav,
+  .qd-skip-link,
+  button,
+  .qd-btn {
+    display: none !important;
+  }
+
+  .qd-ticket {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

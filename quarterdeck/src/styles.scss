@@ -1,0 +1,8 @@
+// Global styles. Component stylesheets stay small (4 kB budget), so the shared visual
+// language lives in these partials (src/styles/, on the Sass include path).
+@use 'tokens';
+@use 'base';
+@use 'ticket';
+@use 'forms';
+@use 'a11y';
+@use 'print';

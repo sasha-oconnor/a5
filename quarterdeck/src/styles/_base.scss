@@ -1,0 +1,178 @@
+@use 'tokens' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: var(--qd-space-6);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--qd-ground);
+  color: var(--qd-ink);
+  font-family: var(--qd-font-body);
+  font-size: var(--qd-text-md);
+  line-height: 1.55;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--qd-font-display);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--qd-text-2xl);
+  font-weight: 780;
+  letter-spacing: -0.025em;
+
+  @include above($bp-md) {
+    font-size: var(--qd-text-3xl);
+  }
+}
+
+h2 {
+  font-size: var(--qd-text-xl);
+  font-weight: 720;
+}
+
+h3 {
+  font-size: var(--qd-text-lg);
+  font-weight: 700;
+}
+
+h4 {
+  font-size: var(--qd-text-md);
+  font-weight: 700;
+}
+
+p,
+ul,
+ol,
+dl,
+figure,
+blockquote {
+  margin: 0;
+}
+
+p {
+  max-width: var(--qd-measure);
+  text-wrap: pretty;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+  padding: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--qd-blue);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    color: var(--qd-blue-deep);
+    text-decoration-thickness: 2px;
+  }
+}
+
+strong,
+b {
+  font-weight: 700;
+}
+
+code,
+kbd,
+samp,
+.qd-mono {
+  font-family: var(--qd-font-mono);
+  font-size: 0.94em;
+  font-variant-numeric: tabular-nums;
+}
+
+table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--qd-gold);
+  color: var(--qd-ink);
+}
+
+// Layout helpers
+.qd-wrap {
+  width: 100%;
+  max-width: var(--qd-page-max);
+  margin-inline: auto;
+  padding-inline: var(--qd-space-4);
+
+  @include above($bp-sm) {
+    padding-inline: var(--qd-space-6);
+  }
+}
+
+.qd-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-gap, var(--qd-space-4));
+}
+
+.qd-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--qd-gap, var(--qd-space-3));
+}
+
+.qd-muted {
+  color: var(--qd-ink-soft);
+}
+
+.qd-small {
+  font-size: var(--qd-text-sm);
+}
+
+.qd-lede {
+  font-size: var(--qd-text-lg);
+  line-height: 1.45;
+  color: var(--qd-ink-soft);
+  max-width: 60ch;
+}
+
+// Page heading block: generous space above, tight below.
+.qd-page-head {
+  display: grid;
+  gap: var(--qd-space-3);
+  padding-block: var(--qd-space-6) var(--qd-space-5);
+
+  @include above($bp-md) {
+    padding-block: var(--qd-space-7) var(--qd-space-5);
+  }
+}
+
+// The page h1 receives focus after navigation; it should not show a ring for that.
+h1[tabindex='-1']:focus {
+  outline: none;
+}
