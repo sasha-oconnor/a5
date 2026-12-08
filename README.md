@@ -88,7 +88,7 @@ Students can search and filter this term's classes, and adding a section checks 
 ### Part 3: Advanced feature
 11. What advanced feature did your app implement? In **about a paragraph**, describe the feature, making sure to justify how it meaningfully impacts the user experience.
 
-For the advanced feature, Quarterdeck calls the Anteater API with parameters and also saves plans as JSON. It calls nine Anteater API endpoints, plus two grade endpoints for the course page. Plans are saved in IndexedDB as JSON, so they are still there after a refresh, and they can be downloaded and imported as .json files or exported as a calendar file. This matters because students plan with the real Winter 2027 schedule and seat counts instead of copying them by hand from WebSoc, and the finished plan ends up in the calendar they already check every day.
+For the advanced feature, Quarterdeck calls the Anteater API with parameters and also saves plans as JSON. It calls nine Anteater API endpoints, including two grade endpoints for the course page. Plans are saved in IndexedDB as JSON, so they are still there after a refresh, and they can be downloaded and imported as .json files or exported as a calendar file. This matters because students plan with the real Winter 2027 schedule and seat counts instead of copying them by hand from WebSoc, and the finished plan ends up in the calendar they already check every day.
 
 ### Part 4: Design & accessibility
 12. In about a paragraph, describe the design or accessibility principle that your app demonstrates, making sure to justify both **WHY that principle mattered** to prioritize for your app specifically, and HOW that principle is demonstrated in your app's functionality.
