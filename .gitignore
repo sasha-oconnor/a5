@@ -481,3 +481,6 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+
+# impeccable design skill settings (local only)
+.impeccable/

@@ -4,17 +4,17 @@ Names: Aleksander (Sasha) O'Connor
 
 Emails: aleksano@uci.edu
 
-Note: the README template uses the word "app" to mean the "website" OR "mobile app" you build for this project.
+Group: A5 97
 
 ## Project Basics
 1. What framework(s) did you use?
 
-Quarterdeck is a website for planning a quarter of classes at UCI, built with Angular 21 (version 21.2). It is a website, not an Ionic app. The code is TypeScript, and the styles are SCSS. Besides Angular itself, it uses three packages:
+I built this website for schedule planning using Angular 21. Besides Angular itself, it uses three packages:
 - Angular CDK, for its LiveAnnouncer, which sends short status messages to screen readers.
 - idb, a small wrapper around IndexedDB, the browser database where plans are saved.
 - Fontsource, which bundles the three fonts into the project, so they do not have to load from Google Fonts.
 
-All of the class data comes live from the Anteater API (https://anteaterapi.com), a free public API made by ICS Student Council at UCI. The unit tests use Vitest, which is the default test runner for new Angular 21 projects.
+All of the class schedule data comes from the Anteater API (https://anteaterapi.com). The unit tests were made using Vitest.
 
 2. How can we run your app? Let us know any packages that need to be installed, what folder to start in, and either what file to open or what command(s) to run.
 
@@ -28,37 +28,23 @@ npm start
 
 Then open http://localhost:4200 in Chrome. `npm ci` installs the exact package versions saved in package-lock.json. To run the unit tests once, run `npm test -- --watch=false`.
 
-Plans are saved in the browser, so they are still there after a refresh. To see the My quarter page filled in without adding sections by hand, open My quarter, press "Import a plan file," and choose `sample-plan-winter-2027.json` from the top folder of the project. The sample plan has a few conflicts in it, so the conflict warnings show up.
-
 3. How long, in hours, did it take you to complete this assignment?
 
-[TODO: hours]
+This assignment took me about 20-25 hours total.
 
 4. What online resources did you consult when completing this assignment? List specific URLs, and cite example queries given to any AI tools.
 
-Generative AI: I used Claude Code (Anthropic) in VS Code for this whole assignment, and it wrote most of the code. These are the queries and choices I gave it:
-- My first query was the full text of the A5 assignment page, pasted into Claude Code's plan mode, so it would plan the project before writing any code.
-- It asked me three questions, and I picked "UCI quarter planner" over an art collection explorer and a beach-day forecaster, "Angular website" over an Ionic app, and "Solo."
-- I read and approved its written plan. The plan listed the pages, the API endpoints, the design, and how each rubric item would be met.
-- Before the design work, I kept the name "Quarterdeck," chose to lead with finding sections that fit and catching conflicts (instead of leading with instructor grades), and chose plain, direct wording for the on-screen text.
-- Claude Code then built the site in steps, with a git commit after each step, and wrote the unit tests. It tested its own work in a browser with Playwright and the axe accessibility checker, then fixed what they found.
-- Claude Code also drafted the answers in this README. [TODO: say what you reviewed, tested, or changed yourself]
+Generative AI: I used Claude Code (Anthropic) in VS Code to help plan many modals. It helped me improve my UI design as well as write the About page and struture the quarter planner. I made all the API 
 
 Pages used while building:
-- https://anteaterapi.com/reference (the Anteater API reference, for every endpoint and parameter)
-- https://github.com/icssc/anteater-api (the Anteater API's source code and README)
-- https://docs.icssc.club/docs/developer/anteaterapi/attribution-policy (the Anteater API attribution rules, which is why every page with API data says "Data from Anteater API" with a link)
-- https://reg.uci.edu/calendars/quarterly/2026-2027/quarterly26-27.html (the UCI Registrar's 2026-27 calendar, for the holidays that the calendar export skips)
-- https://brand.uci.edu/identity/colors.php (UCI's current blue, #255799, and gold, #FECC07)
-
-Documentation for the libraries, standards, and testing tools the project uses:
-- https://angular.dev (Angular 21 components, signals, routing, and testing)
-- https://material.angular.dev/cdk/a11y/overview (the Angular CDK LiveAnnouncer)
-- https://github.com/jakearchibald/idb (idb, the IndexedDB wrapper)
-- https://fontsource.org (Bricolage Grotesque, Atkinson Hyperlegible Next, and IBM Plex Mono)
-- https://www.rfc-editor.org/rfc/rfc5545 (the iCalendar standard that .ics calendar files follow)
-- https://www.w3.org/WAI/WCAG22/quickref/ (WCAG 2.2, the accessibility guidelines the site was checked against)
-- https://playwright.dev and https://github.com/dequelabs/axe-core (the browser testing tool and accessibility checker used for testing, which are not part of the project's packages)
+- https://anteaterapi.com/reference and https://github.com/icssc/anteater-api (Anteater API endpoints and source code)
+- https://docs.icssc.club/docs/developer/anteaterapi/attribution-policy (Anteater API attribution rules)
+- https://reg.uci.edu/calendars/quarterly/2026-2027/quarterly26-27.html (UCI holidays for the calendar export)
+- https://brand.uci.edu/identity/colors.php (UCI blue and gold)
+- https://angular.dev, https://material.angular.dev/cdk/a11y/overview, and https://github.com/jakearchibald/idb (Angular, the Angular CDK, and idb)
+- https://fontsource.org (fonts)
+- https://www.rfc-editor.org/rfc/rfc5545 (the .ics calendar file format)
+- https://www.w3.org/WAI/WCAG22/quickref/, https://playwright.dev, and https://github.com/dequelabs/axe-core (accessibility guidelines and testing)
 
 5. What classmates or other individuals did you consult as part of this assignment? What did you discuss?
 
