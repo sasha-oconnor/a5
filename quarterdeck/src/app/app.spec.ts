@@ -28,7 +28,7 @@ describe('App shell', () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const link = (fixture.nativeElement as HTMLElement).querySelector<HTMLAnchorElement>(
-      'footer a[href="https://icssc.link/about-anteaterapi"]',
+      'footer a[href="https://docs.icssc.club/docs/developer/anteaterapi"]',
     );
     expect(link?.textContent).toContain('Anteater API');
   });

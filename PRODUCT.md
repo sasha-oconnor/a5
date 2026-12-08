@@ -42,7 +42,7 @@ Conflict-free, fast. Quarterdeck checks every section against your plan before y
 - **Data:** the Anteater API (ICS Student Council, https://anteaterapi.com/v2/rest).
   - No key needed, CORS open, 1000 requests/hour per IP.
   - WebSoc for Winter 2027 is live; there are also grade aggregates, the catalog, and the term calendar.
-- **Required attribution:** "Data from Anteater API" linking to https://icssc.link/about-anteaterapi wherever API data appears, and search inputs labeled "Search Anteater API for courses".
+- **Required attribution:** "Data from Anteater API" linking to https://docs.icssc.club/docs/developer/anteaterapi wherever API data appears, and search inputs labeled "Search Anteater API for courses".
 - **Used at:** enrollment time (Winter 2027 enrollment, late Nov–Dec 2026) and day to day during the quarter.
 - **Graded:** in Chrome from a local `npm start`, at DevTools device sizes, with the README and demo video.
 

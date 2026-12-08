@@ -9,7 +9,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'qd-attrib' },
   template: `{{ kind() === 'courses' ? 'Courses' : 'Data' }} from
-    <a href="https://icssc.link/about-anteaterapi" rel="noopener">Anteater API</a>`,
+    <a href="https://docs.icssc.club/docs/developer/anteaterapi" rel="noopener">Anteater API</a>`,
 })
 export class Attribution {
   readonly kind = input<'data' | 'courses'>('data');

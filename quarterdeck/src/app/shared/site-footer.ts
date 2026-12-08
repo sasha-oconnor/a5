@@ -10,7 +10,7 @@ import { RouterLink } from '@angular/router';
       <div class="qd-wrap foot__inner">
         <p>
           Course data from
-          <a href="https://icssc.link/about-anteaterapi" rel="noopener">Anteater API</a>
+          <a href="https://docs.icssc.club/docs/developer/anteaterapi" rel="noopener">Anteater API</a>
           by ICS Student Council. Seats change all the time, so WebReg has the final word.
         </p>
         <p>

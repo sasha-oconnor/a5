@@ -76,7 +76,7 @@ import { RouterLink } from '@angular/router';
           <h2 id="data">Where the data comes from</h2>
           <p>
             Sections, seats, the course catalog, grade history, and term dates come from the
-            <a href="https://icssc.link/about-anteaterapi" rel="noopener">Anteater API</a>, a free
+            <a href="https://docs.icssc.club/docs/developer/anteaterapi" rel="noopener">Anteater API</a>, a free
             API run by ICS Student Council. Seat counts are a snapshot from when you searched or
             refreshed, so check WebReg before you enroll. Holidays in the calendar file come from
             the <a href="https://reg.uci.edu/calendars/quarterly/2026-2027/quarterly26-27.html" rel="noopener">UCI Registrar's 2026-27 calendar</a>.
