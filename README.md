@@ -34,7 +34,7 @@ This assignment took me about 20-25 hours total.
 
 4. What online resources did you consult when completing this assignment? List specific URLs, and cite example queries given to any AI tools.
 
-Generative AI: I used Claude Code (Anthropic) in VS Code to help plan many of the modals. It helped me improve my UI design as well as write the About page and struture the quarter planner. I made all the API calls myself, and revised code as it was written.
+Generative AI: I used Claude Code (Anthropic) in VS Code to help plan many of the modals. It helped me improve my UI design as well as write the About page and struture the quarter planner. I made all the API calls to Anteater API myself, and revised code as it was written.
 
 Pages used while building:
 - https://anteaterapi.com/reference and https://github.com/icssc/anteater-api (Anteater API endpoints and source code)
